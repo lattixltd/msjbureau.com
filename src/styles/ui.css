@@ -163,6 +163,10 @@ select.ui-select-trigger {
 /* ---------- Dialog / sheet ---------- */
 .ui-dialog-overlay { position: fixed; inset: 0; background: rgba(2, 29, 51, .6); z-index: 50; animation: ui-fade .2s ease; }
 .ui-sheet { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); background: #fff; z-index: 51; padding: 20px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; animation: ui-slide-in .25s ease; }
+.ui-sheet-nav { display: flex; flex-direction: column; }
+.ui-sheet-nav a { display: block; padding: 14px 4px; font-size: var(--font-size-4); font-weight: 700; color: var(--gray-12); text-decoration: none; border-bottom: 1px solid var(--slate-4); }
+.ui-sheet-nav a:hover, .ui-sheet-nav a[aria-current='page'] { color: var(--accent-9); }
+.ui-sheet-nav a:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-1); }
 .ui-dialog-title { margin: 0; font-size: var(--font-size-2); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gray-11); }
 .ui-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--radius-3); border: 1px solid var(--slate-7); background: #fff; color: var(--accent-9); cursor: pointer; }
 .ui-icon-button.ui-size-2 { width: 44px; height: 44px; }

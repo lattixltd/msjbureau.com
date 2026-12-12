@@ -25,7 +25,7 @@ export default function MobileNav({ links, phone, phoneDisplay, whatsappHref }: 
               </svg>
             </Dialog.Close>
           </div>
-          <nav className="mnav-links" aria-label="Main">
+          <nav className="ui-sheet-nav" aria-label="Main">
             {[...links, { label: 'About MSJ', href: '/about/' }, { label: 'Contact', href: '/contact/' }].map((l) => (
               <a key={l.href} href={l.href}>
                 {l.label}

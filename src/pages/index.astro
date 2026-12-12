@@ -44,7 +44,7 @@ const years = new Date().getFullYear() - s.since;
           <a href="#branches" class="ui-button ui-amber">Find my nearest branch →</a>
           <a href="#help" class="ui-button ui-outline ui-white">How to collect money</a>
         </div>
-        <p class="hero__meta"><span>Since {s.since}</span><span aria-hidden="true">·</span><span>{regionCount} regions, Banjul to Fatoto</span><span aria-hidden="true">·</span><span>Same rate at every branch</span></p>
+        <p class="hero__meta"><span>Since {s.since}</span><span>{regionCount} regions, Banjul to Fatoto</span><span>Same rate at every branch</span></p>
       </div>
       <div class="hero__rates">
         <RatesCard client:load {...ratesProps} phoneDisplay={s.phoneDisplay} />
@@ -197,6 +197,14 @@ const years = new Date().getFullYear() - s.since;
   .hero__rates { flex: 1 1 380px; max-width: 460px; min-width: 0; }
   .hero__badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
   .hero__meta { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 44px; font-size: 14px; color: #b9cde0; font-weight: 600; }
+  .hero__meta span { white-space: nowrap; }
+  @media (min-width: 641px) {
+    .hero__meta span + span::before { content: '·'; margin-right: 20px; }
+  }
+  @media (max-width: 640px) {
+    .hero__meta { flex-direction: column; gap: 8px; margin-top: 32px; }
+    .hero__meta span::before { content: '✓'; color: var(--gold-9); margin-right: 8px; }
+  }
   @media (max-width: 900px) { .hero__rates { max-width: none; } .hero__inner { padding-top: 140px; } }
 
   .about__media { position: relative; padding-bottom: 48px; }
