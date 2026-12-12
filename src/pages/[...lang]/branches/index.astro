@@ -1,0 +1,23 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import BranchFinder from '@/components/react/BranchFinder';
+import { getBranchViews, getSettings } from '@/lib/site';
+import { localePaths } from '@/i18n/config';
+import { finderI18n } from '@/i18n/islands';
+import { useLang } from '@/i18n/page';
+
+export const getStaticPaths = () => localePaths();
+const { lang, t } = useLang(Astro.params.lang);
+const s = await getSettings(lang);
+const { branches, regions } = await getBranchViews(lang);
+---
+
+<Base title={t('page.branches.title')} description={t('page.branches.description', { count: branches.length })}>
+  <PageHero eyebrow={t('page.branches.eyebrow')} title={t('page.branches.heading', { count: branches.length })} accent={t('page.branches.accent')} lead={t('page.branches.lead')} crumbs={[{ label: t('nav.branches') }]} />
+  <section class="section section--dark ui-dark" style="padding-top: 40px">
+    <div class="container">
+      <BranchFinder client:load branches={branches} regions={regions} variant="full" whatsapp={s.whatsapp} {...finderI18n(lang)} />
+    </div>
+  </section>
+</Base>

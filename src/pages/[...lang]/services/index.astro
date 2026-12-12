@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { byOrder } from '@/lib/site';
+import { localePaths } from '@/i18n/config';
+import { getLocalizedCollection, loc } from '@/i18n/content';
+import { useLang } from '@/i18n/page';
+
+export const getStaticPaths = () => localePaths();
+const { lang, t, L } = useLang(Astro.params.lang);
+const services = (await getLocalizedCollection('services', lang)).sort(byOrder);
+const partners = (await getCollection('partners')).map((p) => ({ data: loc(p.data, lang) }));
+---
+
+<Base title={t('page.services.title')} description={t('page.services.description')} translated={services.every((x) => x.translated)}>
+  <PageHero eyebrow={t('page.services.eyebrow')} title={t('page.services.heading')} accent={t('page.services.accent')} lead={t('page.services.lead')} crumbs={[{ label: t('page.services.title') }]} />
+  <section class="section section--soft">
+    <div class="container grid grid--3">
+      {services.map((sv) => (
+        <a href={L(sv.id === 'business' ? '/business/' : `/services/${sv.id}/`)} class="ui-card">
+          {sv.data.image && <Image src={sv.data.image} alt={sv.data.imageAlt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" class="ui-card__img" />}
+          <div class="ui-card__body">
+            <span class={`ui-badge ui-caps ui-${sv.data.tone}`}>{sv.data.tag}</span>
+            <strong class="ui-card__title">{sv.data.title}</strong>
+            <span class="muted" style="line-height: 1.55; font-size: 15px">{sv.data.summary}</span>
+            <span class="ui-link" style="margin-top: auto; padding-top: 6px; font-size: 14px">{t('common.learnMore')}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">{t('page.services.partnersEyebrow')}</span>
+      <h2 class="h-section">{t('page.services.partnersTitle')}<span class="accent">{t('page.services.partnersAccent')}</span></h2>
+      <div class="grid grid--3" style="margin-top: 32px">
+        {partners.map((p) => (
+          <div class="ui-card ui-surface" style="padding: 24px; gap: 8px">
+            <strong style="font-size: 19px">{p.data.name}{p.data.own && <span class="ui-badge ui-caps ui-amber" style="margin-left: 8px; vertical-align: middle">{t('page.services.msjOwn')}</span>}</strong>
+            <span class="muted" style="line-height: 1.55">{p.data.summary}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -86,3 +86,11 @@ p { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Extra room under the floating header when the "translation coming soon" notice shows */
+body.has-notice .page-hero { padding-top: 190px; }
+body.has-notice .hero__inner { padding-top: 205px; }
+@media (max-width: 900px) {
+  body.has-notice .page-hero { padding-top: 200px; }
+  body.has-notice .hero__inner { padding-top: 195px; }
+}

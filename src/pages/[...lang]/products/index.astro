@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import ProductCard from '@/components/ProductCard.astro';
+import { byOrder } from '@/lib/site';
+import { localePaths } from '@/i18n/config';
+import { getLocalizedCollection, loc } from '@/i18n/content';
+import { useLang } from '@/i18n/page';
+
+export const getStaticPaths = () => localePaths();
+const { lang, t, L } = useLang(Astro.params.lang);
+const categories = (await getCollection('productCategories')).sort(byOrder).map((c) => ({ id: c.id, data: loc(c.data, lang) }));
+const catName = new Map(categories.map((c) => [c.id, c.data.name]));
+const products = (await getLocalizedCollection('products', lang, (p) => !p.data.draft)).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
+const branchCount = (await getCollection('branches')).length;
+---
+
+<Base title={t('page.products.title')} description={t('page.products.description')} translated={products.every((x) => x.translated)}>
+  <PageHero eyebrow={t('page.products.eyebrow')} title={t('page.products.heading')} accent={t('page.products.accent')} lead={t('page.products.lead')} crumbs={[{ label: t('page.products.title') }]} />
+  <section class="section">
+    <div class="container">
+      {categories.length > 1 && (
+        <nav class="row" style="gap: 8px; margin-bottom: 32px" aria-label={t('page.products.categories')}>
+          <a class="ui-toggle" data-state="on" href="#all">{t('page.products.all')}</a>
+          {categories.map((c) => <a class="ui-toggle" href={`#${c.id}`}>{c.data.name}</a>)}
+        </nav>
+      )}
+      {products.length === 0 ? (
+        <p class="lead">{t('page.products.soon')} <a href={L('/contact/')}>{t('page.products.ask')}</a></p>
+      ) : (
+        <div class="grid grid--4">
+          {products.map((p, i) => (
+            <ProductCard product={p} categoryName={catName.get(p.data.category.id) ?? ''} branchCount={branchCount} featured={i === 0 && p.data.featured} />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

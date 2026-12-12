@@ -1,17 +1,19 @@
 ---
 type Props = { eyebrow?: string; title: string; accent?: string; lead?: string; crumbs?: { label: string; href?: string }[] };
+import { useLang } from '@/i18n/page';
 const { eyebrow, title, accent, lead, crumbs = [] } = Astro.props;
+const { t, L } = useLang(Astro.params.lang);
 ---
 
 <section class="page-hero on-dark ui-dark">
   <div class="container">
     {crumbs.length > 0 && (
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+      <nav class="breadcrumb" aria-label={t('nav.breadcrumb')}>
+        <a href={L('/')}>{t('nav.home')}</a>
         {crumbs.map((c) => (
           <>
             <span aria-hidden="true">/</span>
-            {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+            {c.href ? <a href={L(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
           </>
         ))}
       </nav>

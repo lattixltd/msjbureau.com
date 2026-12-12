@@ -3,28 +3,32 @@ import { getCollection } from 'astro:content';
 import Faq from './react/Faq';
 import Callout from './ui/Callout.astro';
 import { byOrder } from '@/lib/site';
+import { loc } from '@/i18n/content';
+import { useLang } from '@/i18n/page';
 
-const faqs = (await getCollection('faqs', (f) => f.data.home)).sort(byOrder).map((f) => ({ id: f.id, question: f.data.question, answer: f.data.answer }));
+const { lang, t, L } = useLang(Astro.params.lang);
+const faqs = (await getCollection('faqs', (f) => f.data.home)).sort(byOrder).map((f) => ({ id: f.id, ...pick(loc(f.data, lang)) }));
+function pick(d: { question: string; answer: string }) { return { question: d.question, answer: d.answer }; }
 ---
 
 <div class="grid grid--3">
   <div class="help help--navy">
-    <h3>Collecting money? Bring three things.</h3>
+    <h3>{t('help.collectTitle')}</h3>
     <ol>
-      <li><span>1</span><span><strong>Your ID</strong> — ID card, passport or licence</span></li>
-      <li><span>2</span><span><strong>The reference</strong> — MTCN, PIN or YOBAL code</span></li>
-      <li><span>3</span><span><strong>Sender's name and country</strong>, as entered</span></li>
+      <li><span>1</span><span><strong>{t('help.idLabel')}</strong> {t('help.idText')}</span></li>
+      <li><span>2</span><span><strong>{t('help.refLabel')}</strong> {t('help.refText')}</span></li>
+      <li><span>3</span><span><strong>{t('help.senderLabel')}</strong>{t('help.senderText')}</span></li>
     </ol>
-    <a href="/services/partner-payouts/" class="ui-link" style="color: var(--amber); margin-top: auto">How collecting works →</a>
+    <a href={L('/services/partner-payouts/')} class="ui-link" style="color: var(--amber); margin-top: auto">{t('help.howCollecting')}</a>
   </div>
-  <Callout color="tomato" title="Stay safe from scams" icon="shield">
-    <p>MSJ staff will never ask for your transfer reference by phone. If someone you haven't met asks you to send money, stop and call us first.</p>
-    <a href="/safety/" class="ui-link ui-tomato" style="margin-top: auto">Read our safety guide →</a>
+  <Callout color="tomato" title={t('help.safetyTitle')} icon="shield">
+    <p>{t('help.safetyText')}</p>
+    <a href={L('/safety/')} class="ui-link ui-tomato" style="margin-top: auto">{t('help.safetyLink')}</a>
   </Callout>
   <div class="ui-card ui-surface ui-padded help--line">
-    <h3>Common questions</h3>
+    <h3>{t('help.commonQuestions')}</h3>
     <Faq client:visible items={faqs} variant="compact" />
-    <a href="/help/" class="ui-link" style="margin-top: 8px">All questions →</a>
+    <a href={L('/help/')} class="ui-link" style="margin-top: 8px">{t('help.allQuestions')}</a>
   </div>
 </div>
 

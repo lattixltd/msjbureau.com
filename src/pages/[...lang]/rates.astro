@@ -4,25 +4,30 @@ import PageHero from '@/components/PageHero.astro';
 import RatesCard from '@/components/react/RatesCard';
 import RateAlerts from '@/components/RateAlerts.astro';
 import { getRatesProps, getSettings } from '@/lib/site';
+import { localePaths } from '@/i18n/config';
+import { ratesI18n } from '@/i18n/islands';
+import { useLang } from '@/i18n/page';
 
-const s = await getSettings();
-const rp = await getRatesProps();
+export const getStaticPaths = () => localePaths();
+const { lang, t } = useLang(Astro.params.lang);
+const s = await getSettings(lang);
+const rp = await getRatesProps(lang);
 const fmt = (n: number) => n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 ---
 
-<Base title="Today's exchange rates" description="Today's MSJ buy and sell rates for British pounds, euros, US dollars and CFA francs. Same rate at every branch.">
-  <PageHero eyebrow="Rates" title="Today's exchange rates" accent="Same rate at every branch." lead="Head office sets the rate each morning. Use the converter to see what you'll pay or receive, then walk into any branch." crumbs={[{ label: 'Rates' }]} />
+<Base title={t('page.rates.title')} description={t('page.rates.description')}>
+  <PageHero eyebrow={t('page.rates.eyebrow')} title={t('page.rates.title')} accent={t('page.rates.accent')} lead={t('page.rates.lead')} crumbs={[{ label: t('nav.rates') }]} />
   <section class="section">
     <div class="container split" style="align-items: flex-start">
       <div>
-        <h2 style="font-size: 28px">All currencies</h2>
+        <h2 style="font-size: 28px">{t('page.rates.all')}</h2>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th scope="col">Currency</th><th scope="col">We buy</th><th scope="col">We sell</th></tr></thead>
+            <thead><tr><th scope="col">{t('page.rates.currency')}</th><th scope="col">{t('page.rates.weBuy')}</th><th scope="col">{t('page.rates.weSell')}</th></tr></thead>
             <tbody>
               {rp.rates.map((r) => (
                 <tr>
-                  <th scope="row">{r.code} <span class="muted">{r.name}{r.per !== 1 ? ` (per ${r.per.toLocaleString('en-GB')})` : ''}</span></th>
+                  <th scope="row">{r.code} <span class="muted">{r.name}{r.per !== 1 ? ` ${t('page.rates.perN', { n: r.per.toLocaleString('en-GB') })}` : ''}</span></th>
                   <td>{rp.published ? `D ${fmt(r.buy)}` : '—'}</td>
                   <td>{rp.published ? `D ${fmt(r.sell)}` : '—'}</td>
                 </tr>
@@ -31,12 +36,12 @@ const fmt = (n: number) => n.toLocaleString('en-GB', { minimumFractionDigits: 2,
           </table>
         </div>
         <p class="muted" style="margin-top: 14px; font-size: 14px">
-          {rp.published ? `${rp.updatedLabel} (Gambia time). ` : "Today's rates will appear here soon. "}
-          "We buy" is what you receive when you sell foreign currency to MSJ. "We sell" is what you pay when you buy it. Rates can change during the day for large amounts — call {s.phoneDisplay} to confirm.
+          {rp.published ? t('page.rates.updatedNote', { updated: rp.updatedLabel }) : t('page.rates.soon')}
+          {' '}{t('page.rates.explain', { phone: s.phoneDisplay })}
         </p>
       </div>
       <div style="max-width: 460px">
-        <RatesCard client:load {...rp} phoneDisplay={s.phoneDisplay} compact />
+        <RatesCard client:load {...rp} {...ratesI18n(lang)} phoneDisplay={s.phoneDisplay} compact />
       </div>
     </div>
   </section>

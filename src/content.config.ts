@@ -8,6 +8,12 @@ const hours = z
   .regex(/^\d{2}:\d{2}-\d{2}:\d{2}$/, 'Use the form 08:00-18:00')
   .nullable();
 
+/**
+ * Optional translations for the text fields of a JSON entry, by language code, e.g.
+ * "i18n": { "wo": { "question": "…", "answer": "…" } }. Missing fields fall back to English.
+ */
+const i18n = z.record(z.string(), z.record(z.string(), z.string())).optional();
+
 const settings = defineCollection({
   loader: file('src/content/settings.json'),
   schema: z.object({
@@ -23,6 +29,7 @@ const settings = defineCollection({
     since: z.number(),
     regulator: z.string(),
     social: z.object({ facebook: z.string().optional(), instagram: z.string().optional(), linkedin: z.string().optional() }),
+    i18n,
   }),
 });
 
@@ -33,6 +40,7 @@ const regions = defineCollection({
     order: z.number(),
     /** Position of the region's dot on the schematic map (viewBox 1180x200). */
     map: z.object({ x: z.number(), y: z.number() }),
+    i18n,
   }),
 });
 
@@ -72,7 +80,7 @@ const services = defineCollection({
 
 const productCategories = defineCollection({
   loader: file('src/content/product-categories.json'),
-  schema: z.object({ name: z.string(), order: z.number().default(100) }),
+  schema: z.object({ name: z.string(), order: z.number().default(100), i18n }),
 });
 
 const products = defineCollection({
@@ -104,12 +112,13 @@ const rates = defineCollection({
     updated: z.coerce.date(),
     sample: z.boolean().default(false),
     order: z.number().default(100),
+    i18n,
   }),
 });
 
 const partners = defineCollection({
   loader: file('src/content/partners.json'),
-  schema: z.object({ name: z.string(), summary: z.string(), own: z.boolean().default(false), url: z.url().optional() }),
+  schema: z.object({ name: z.string(), summary: z.string(), own: z.boolean().default(false), url: z.url().optional(), i18n }),
 });
 
 const faqs = defineCollection({
@@ -120,18 +129,19 @@ const faqs = defineCollection({
     topic: z.enum(['general', 'collect', 'send', 'exchange', 'products', 'safety', 'business']),
     home: z.boolean().default(false),
     order: z.number().default(100),
+    i18n,
   }),
 });
 
 const testimonials = defineCollection({
   loader: file('src/content/testimonials.json'),
-  schema: z.object({ quote: z.string(), name: z.string(), detail: z.string(), published: z.boolean().default(true) }),
+  schema: z.object({ quote: z.string(), name: z.string(), detail: z.string(), published: z.boolean().default(true), i18n }),
 });
 
 const team = defineCollection({
   loader: file('src/content/team.json'),
   schema: ({ image }) =>
-    z.object({ name: z.string(), role: z.string(), email: z.string().optional(), photo: image().optional(), order: z.number().default(100) }),
+    z.object({ name: z.string(), role: z.string(), email: z.string().optional(), photo: image().optional(), order: z.number().default(100), i18n }),
 });
 
 const news = defineCollection({
@@ -158,7 +168,21 @@ const jobs = defineCollection({
   schema: z.object({ title: z.string(), location: z.string(), closes: z.coerce.date().optional(), open: z.boolean().default(true) }),
 });
 
+/**
+ * Translated text for Markdown entries: src/content/translations/<lang>/<collection>/<id>.md,
+ * e.g. translations/wo/services/exchange.md. Only text fields go in the front matter;
+ * everything else (images, order, prices) comes from the English file. The body replaces
+ * the English body when it is not empty.
+ */
+const translations = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: 'src/content/translations' }),
+  schema: z
+    .object({ title: z.string(), summary: z.string(), short: z.string(), tag: z.string(), eyebrow: z.string(), name: z.string(), imageAlt: z.string(), location: z.string() })
+    .partial(),
+});
+
 export const collections = {
+  translations,
   settings,
   regions,
   branches,

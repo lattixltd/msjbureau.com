@@ -2,40 +2,43 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { formatDalasi } from '@/lib/site';
+import { useLang } from '@/i18n/page';
 
 type Props = { product: CollectionEntry<'products'>; categoryName: string; branchCount: number; featured?: boolean };
 const { product, categoryName, branchCount, featured = false } = Astro.props;
 const p = product.data;
-const where = p.availableAt.length === 0 ? 'At every branch' : `In stock at ${p.availableAt.length} of ${branchCount} branches`;
+const { lang, t, L } = useLang(Astro.params.lang);
+const where = p.availableAt.length === 0 ? t('page.product.everyBranch') : t('page.product.inStock', { count: p.availableAt.length, total: branchCount });
+const href = L(`/products/${product.id}/`);
 ---
 
 {featured ? (
-  <a href={`/products/${product.id}/`} class="pfeat">
+  <a href={href} class="pfeat">
     {p.image ? (
       <Image src={p.image} alt={p.imageAlt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 40vw" class="pfeat__img" />
     ) : (
-      <div class="pfeat__img placeholder-img" style="background: #0d4a7c; color: #b9cde0">Product photo</div>
+      <div class="pfeat__img placeholder-img" style="background: #0d4a7c; color: #b9cde0">{t('common.productPhoto')}</div>
     )}
     <div class="pfeat__body">
-      <span class="ui-badge ui-caps ui-plain" style="background: transparent; padding: 0; color: var(--amber)">Featured · {categoryName}</span>
+      <span class="ui-badge ui-caps ui-plain" style="background: transparent; padding: 0; color: var(--amber)">{t('page.product.featured', { category: categoryName })}</span>
       <strong class="pfeat__name">{p.name}</strong>
       <span style="color: #c9d9e8; line-height: 1.55">{p.summary}</span>
-      <strong style="font-size: 24px; color: var(--amber)">{formatDalasi(p.price)}</strong>
-      <span class="ui-button ui-amber" style="align-self: flex-start; margin-top: 6px">Reserve at a branch</span>
+      <strong style="font-size: 24px; color: var(--amber)">{formatDalasi(p.price, lang)}</strong>
+      <span class="ui-button ui-amber" style="align-self: flex-start; margin-top: 6px">{t('page.product.reserveBranch')}</span>
     </div>
   </a>
 ) : (
-  <a href={`/products/${product.id}/`} class="ui-card ui-surface">
+  <a href={href} class="ui-card ui-surface">
     {p.image ? (
       <Image src={p.image} alt={p.imageAlt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 25vw" class="ui-card__img" style="aspect-ratio: 4 / 3" />
     ) : (
-      <div class="ui-card__img placeholder-img" style="aspect-ratio: 4 / 3">Product photo</div>
+      <div class="ui-card__img placeholder-img" style="aspect-ratio: 4 / 3">{t('common.productPhoto')}</div>
     )}
     <div class="ui-card__body" style="gap: 6px">
       <span class="ui-badge ui-caps ui-plain" style="padding: 0; color: var(--amber-text)">{categoryName}</span>
       <strong style="font-size: 18px">{p.name}</strong>
       <span class="muted" style="font-size: 14px">{where}</span>
-      <strong style="font-size: 18px; color: var(--navy)">{formatDalasi(p.price)}</strong>
+      <strong style="font-size: 18px; color: var(--navy)">{formatDalasi(p.price, lang)}</strong>
     </div>
   </a>
 )}

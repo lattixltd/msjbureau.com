@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { getSettings, telHref, waHref } from '@/lib/site';
+import building from '@/assets/images/building.jpg';
+import { localePaths } from '@/i18n/config';
+import { useLang } from '@/i18n/page';
+
+export const getStaticPaths = () => localePaths();
+const { lang, t, L } = useLang(Astro.params.lang);
+const s = await getSettings(lang);
+---
+
+<Base title={t('page.contact.title')} description={t('page.contact.description', { phone: s.phoneDisplay, email: s.email })}>
+  <PageHero eyebrow={t('page.contact.eyebrow')} title={t('page.contact.heading')} accent={t('page.contact.accent')} crumbs={[{ label: t('nav.contact') }]} />
+  <section class="section">
+    <div class="container split" style="align-items: flex-start">
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
+        <a class="ui-card ui-surface" href={waHref(s.whatsapp)} target="_blank" rel="noopener" style="padding: 24px; gap: 6px"><span class="ui-badge ui-caps ui-green">{t('page.contact.fastest')}</span><strong class="ui-card__title">{t('common.whatsapp')}</strong><span class="muted">{t('page.contact.chat')}</span></a>
+        <a class="ui-card ui-surface" href={telHref(s.phone)} style="padding: 24px; gap: 6px"><span class="ui-badge ui-caps">{t('page.contact.callTag')}</span><strong class="ui-card__title">{s.phoneDisplay}</strong><span class="muted">{t('page.contact.mobile', { number: s.mobileDisplay })}</span></a>
+        <a class="ui-card ui-surface" href={`mailto:${s.email}`} style="padding: 24px; gap: 6px"><span class="ui-badge ui-caps ui-amber">{t('page.contact.emailTag')}</span><strong class="ui-card__title">{s.email}</strong><span class="muted">{t('page.contact.reply')}</span></a>
+        <a class="ui-card ui-surface" href={L('/branches/')} style="padding: 24px; gap: 6px"><span class="ui-badge ui-caps">{t('page.contact.visit')}</span><strong class="ui-card__title">{t('page.contact.headOffice')}</strong><span class="muted">{s.address}</span></a>
+      </div>
+      <Image src={building} alt={t('page.contact.buildingAlt')} widths={[480, 900]} sizes="(max-width: 900px) 100vw, 45vw" style="border-radius: 24px; aspect-ratio: 1; object-fit: cover; max-width: 520px" />
+    </div>
+  </section>
+</Base>

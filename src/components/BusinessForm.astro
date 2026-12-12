@@ -2,34 +2,36 @@
 import { Image } from 'astro:assets';
 import office from '@/assets/images/office.jpg';
 import { getSettings } from '@/lib/site';
+import { useLang } from '@/i18n/page';
 
-const s = await getSettings();
+const { lang, t } = useLang(Astro.params.lang);
+const s = await getSettings(lang);
 ---
 
 <div class="biz">
   <div class="biz__img">
-    <Image src={office} alt="An MSJ account manager at his desk" widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 50vw" />
-    <span class="biz__chip">Call back within one working day</span>
+    <Image src={office} alt={t('biz.imageAlt')} widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 50vw" />
+    <span class="biz__chip">{t('biz.chip')}</span>
   </div>
   <div class="biz__body">
-    <span class="eyebrow" style="color: var(--amber-text)">MSJ for business</span>
-    <h2 class="biz__title">Bulk exchange, supplier payments and a named account manager.</h2>
+    <span class="eyebrow" style="color: var(--amber-text)">{t('biz.eyebrow')}</span>
+    <h2 class="biz__title">{t('biz.title')}</h2>
     <p class="muted" style="font-size: 17px; line-height: 1.6">
-      For importers, hotels, NGOs and traders who move money every week. Tell us what you need and we'll call you back within one working day.
+      {t('biz.lead')}
     </p>
-    <form class="biz__form" data-wa={s.whatsapp}>
-      <label class="ui-field">Business name<input class="ui-text-field" name="business" required autocomplete="organization" /></label>
-      <label class="ui-field">Phone or WhatsApp<input class="ui-text-field" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+220" /></label>
+    <form class="biz__form" data-wa={s.whatsapp} data-msg={t('msg.business')}>
+      <label class="ui-field">{t('biz.businessName')}<input class="ui-text-field" name="business" required autocomplete="organization" /></label>
+      <label class="ui-field">{t('biz.phone')}<input class="ui-text-field" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+220" /></label>
       <label class="ui-field biz__full">
-        What do you need?
+        {t('biz.need')}
         <select class="ui-select-trigger" name="need">
-          <option>Bulk currency exchange</option>
-          <option>Supplier payments</option>
-          <option>Something else</option>
+          <option>{t('biz.needExchange')}</option>
+          <option>{t('biz.needPayments')}</option>
+          <option>{t('biz.needOther')}</option>
         </select>
       </label>
-      <button type="submit" class="ui-button biz__full">Request a call back</button>
-      <p class="biz__full biz__hint">Sends your request to our business team on WhatsApp.</p>
+      <button type="submit" class="ui-button biz__full">{t('biz.submit')}</button>
+      <p class="biz__full biz__hint">{t('biz.hint')}</p>
     </form>
   </div>
 </div>
@@ -39,7 +41,8 @@ const s = await getSettings();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(form);
-      const text = `Hello MSJ, please call me back about business services.\nBusiness: ${d.get('business')}\nPhone: ${d.get('phone')}\nNeed: ${d.get('need')}`;
+      const vars: Record<string, string> = { business: String(d.get('business')), phone: String(d.get('phone')), need: String(d.get('need')) };
+      const text = (form.dataset.msg ?? '').replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
       window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
   });

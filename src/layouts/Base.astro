@@ -3,10 +3,24 @@ import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { getSettings, waHref } from '@/lib/site';
+import { LANGUAGES, LOCALES, localize, stripLocale } from '@/i18n/config';
+import { isFullyTranslated, languageName } from '@/i18n/t';
+import { useLang } from '@/i18n/page';
 
-type Props = { title?: string; description?: string; image?: string; jsonLd?: Record<string, unknown> };
-const s = await getSettings();
-const { title, description = s.description, image, jsonLd } = Astro.props;
+type Props = {
+  title?: string;
+  description?: string;
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+  /** Set false when the page's main content has no translation in this language. */
+  translated?: boolean;
+};
+const { lang, t } = useLang(Astro.params.lang);
+const s = await getSettings(lang);
+const { title, description = s.description, image, jsonLd, translated = true } = Astro.props;
+const notice = lang !== 'en' && (!translated || !isFullyTranslated(lang)) ? t('notice.untranslated', { language: languageName(lang) }) : undefined;
+const basePath = stripLocale(Astro.url.pathname);
+const alternates = LOCALES.filter((l) => LANGUAGES[l].listed).map((l) => ({ hreflang: LANGUAGES[l].htmlLang, href: new URL(localize(l, basePath), Astro.site) }));
 const fullTitle = title ? `${title} | MSJ Bureau De Change` : `${s.name} — ${s.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const org = {
@@ -22,13 +36,15 @@ const org = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={LANGUAGES[lang].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(basePath, Astro.site)} />
     <link rel="icon" href="/favicon.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#021d33" />
@@ -39,14 +55,14 @@ const org = {
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? org)} />
   </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <Header />
+  <body class:list={[{ 'has-notice': notice }]}>
+    <a class="skip" href="#main">{t('common.skip')}</a>
+    <Header notice={notice} />
     <main id="main">
       <slot />
     </main>
     <Footer />
-    <a class="wa-fab" href={waHref(s.whatsapp)} target="_blank" rel="noopener" aria-label="Chat with MSJ on WhatsApp">
+    <a class="wa-fab" href={waHref(s.whatsapp)} target="_blank" rel="noopener" aria-label={t('common.chatWhatsapp')}>
       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
     </a>
     <style>

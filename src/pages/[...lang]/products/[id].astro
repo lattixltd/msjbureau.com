@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntries, getEntry, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { formatDalasi, getSettings, waHref } from '@/lib/site';
+import { localePaths } from '@/i18n/config';
+import { localizeEntry, loc } from '@/i18n/content';
+import { useLang } from '@/i18n/page';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products', (p) => !p.data.draft);
+  return localePaths(products.map((p) => ({ params: { id: p.id }, props: { entry: p } })));
+}
+const { lang, t, L } = useLang(Astro.params.lang);
+const product = await localizeEntry(Astro.props.entry, lang);
+const p = product.data;
+const { Content } = await render(product.bodyEntry);
+const s = await getSettings(lang);
+const categoryEntry = await getEntry(p.category);
+const category = categoryEntry && { data: loc(categoryEntry.data, lang) };
+const stockists = p.availableAt.length ? await getEntries(p.availableAt) : [];
+---
+
+<Base title={p.name} description={p.summary} translated={product.translated}>
+  <PageHero eyebrow={category?.data.name} title={p.name} lead={p.summary} crumbs={[{ label: t('page.products.title'), href: '/products/' }, { label: p.name }]} />
+  <section class="section">
+    <div class="container split" style="align-items: flex-start">
+      <div>
+        {p.image ? (
+          <Image src={p.image} alt={p.imageAlt} widths={[480, 900, 1200]} sizes="(max-width: 900px) 100vw, 50vw" style="border-radius: 22px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover" />
+        ) : (
+          <div class="placeholder-img" style="border-radius: 22px; aspect-ratio: 4 / 3">{t('common.productPhoto')}</div>
+        )}
+      </div>
+      <div class="stack" style="gap: 18px">
+        <strong style="font-size: 32px; color: var(--navy)">{formatDalasi(p.price, lang)}</strong>
+        <div class="prose"><Content /></div>
+        <div>
+          <strong>{t('page.product.whereCollect')}</strong>
+          {stockists.length === 0 ? (
+            <p class="muted" style="margin-top: 6px">{t('page.product.orderAnywhere')}</p>
+          ) : (
+            <div class="row" style="gap: 8px; margin-top: 10px">{stockists.map((b) => <a class="ui-toggle" href={L(`/branches/${b.id}/`)}>{b.data.name}</a>)}</div>
+          )}
+        </div>
+        <div class="row" style="gap: 10px">
+          <a class="ui-button ui-amber" href={waHref(s.whatsapp, t('msg.reserve', { product: p.name }))} target="_blank" rel="noopener">{t('page.product.reserveWhatsapp')}</a>
+          <a class="ui-button ui-outline ui-gray" href={L('/branches/')}>{t('common.findBranch')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

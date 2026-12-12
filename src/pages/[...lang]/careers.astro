@@ -1,0 +1,41 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { getSettings } from '@/lib/site';
+import { localePaths } from '@/i18n/config';
+import { getLocalizedCollection, localizeEntry } from '@/i18n/content';
+import { useLang } from '@/i18n/page';
+
+export const getStaticPaths = () => localePaths();
+const { lang, t } = useLang(Astro.params.lang);
+const entry = await getEntry('pages', 'careers');
+if (!entry) throw new Error('src/content/pages/careers.md is missing');
+const page = await localizeEntry(entry, lang);
+const { Content } = await render(page.bodyEntry);
+const jobs = await getLocalizedCollection('jobs', lang, (j) => j.data.open);
+const s = await getSettings(lang);
+---
+
+<Base title={page.data.title} description={page.data.summary} translated={page.translated}>
+  <PageHero eyebrow={page.data.eyebrow} title={page.data.title} lead={page.data.summary} crumbs={[{ label: t('page.careers.crumb') }]} />
+  <section class="section">
+    <div class="container split" style="align-items: flex-start">
+      <div class="prose"><Content /></div>
+      <div class="stack" style="gap: 14px">
+        <h2 style="font-size: 24px">{t('page.careers.open')}</h2>
+        {jobs.length === 0 ? (
+          <p class="muted">{t('page.careers.none')} <a href={`mailto:${s.email}`}>{s.email}</a>.</p>
+        ) : (
+          jobs.map((j) => (
+            <div class="ui-card ui-surface" style="padding: 22px; gap: 6px">
+              <strong style="font-size: 18px">{j.data.title}</strong>
+              <span class="muted">{j.data.location}{j.data.closes && ` · ${t('page.careers.closes', { date: j.data.closes.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) })}`}</span>
+              <a href={`mailto:${s.email}?subject=${encodeURIComponent(t('msg.application', { job: j.data.title }))}`} class="ui-link" style="margin-top: 6px">{t('page.careers.apply')}</a>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

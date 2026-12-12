@@ -4,8 +4,10 @@ import logo from '@/assets/images/msj-logo.jpg';
 import { footerNav } from '@/lib/nav';
 import { getSettings, telHref, waHref } from '@/lib/site';
 import { getCollection } from 'astro:content';
+import { useLang } from '@/i18n/page';
 
-const s = await getSettings();
+const { lang, t, L } = useLang(Astro.params.lang);
+const s = await getSettings(lang);
 const branchCount = (await getCollection('branches')).length;
 const year = new Date().getFullYear();
 ---
@@ -14,25 +16,25 @@ const year = new Date().getFullYear();
   <div class="container ftr__grid">
     <div class="stack" style="gap: 14px">
       <span class="ftr__logo"><Image src={logo} alt={s.name} height={40} widths={[120, 240]} sizes="120px" /></span>
-      <p>Exchange, transfers and products at {branchCount} branches across The Gambia, since {s.since}.</p>
+      <p>{t('footer.about', { count: branchCount, since: s.since })}</p>
     </div>
-    {footerNav.map((col) => (
+    {footerNav(lang).map((col) => (
       <nav class="stack ftr__col" aria-label={col.title}>
         <strong>{col.title}</strong>
         {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
     ))}
     <div class="stack ftr__col">
-      <strong>Contact</strong>
+      <strong>{t('footer.contact')}</strong>
       <span>{s.address}</span>
       <a href={telHref(s.phone)}>{s.phoneDisplay}</a>
       <a href={`mailto:${s.email}`}>{s.email}</a>
-      <a href={waHref(s.whatsapp)} class="ftr__wa" target="_blank" rel="noopener">WhatsApp us →</a>
+      <a href={waHref(s.whatsapp)} class="ftr__wa" target="_blank" rel="noopener">{t('footer.whatsapp')}</a>
     </div>
   </div>
   <div class="container ftr__base">
     <span>© {s.since}–{year} {s.name}. {s.regulator}.</span>
-    <span class="row" style="gap: 18px"><a href="/complaints/">Complaints</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></span>
+    <span class="row" style="gap: 18px"><a href={L('/complaints/')}>{t('footer.complaints')}</a><a href={L('/terms/')}>{t('footer.terms')}</a><a href={L('/privacy/')}>{t('footer.privacy')}</a></span>
   </div>
 </footer>
 

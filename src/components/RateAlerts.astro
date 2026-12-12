@@ -2,19 +2,21 @@
 import { Image } from 'astro:assets';
 import building from '@/assets/images/building.jpg';
 import { getSettings } from '@/lib/site';
-const s = await getSettings();
+import { useLang } from '@/i18n/page';
+const { lang, t } = useLang(Astro.params.lang);
+const s = await getSettings(lang);
 ---
 
 <div class="alerts on-dark">
   <Image src={building} alt="" widths={[800, 1400]} sizes="100vw" class="alerts__bg" />
   <div class="alerts__inner">
-    <span class="eyebrow">Rate alerts</span>
-    <h2 class="h-section" style="margin-top: 0">Know today's rate<span class="accent">before you leave home.</span></h2>
-    <p class="lead" style="max-width: 520px">GBP, EUR and USD on WhatsApp every morning. Stop any time.</p>
-    <form class="alerts__form" data-alerts={s.whatsapp}>
-      <label class="sr-only" for="alerts-name">Your name</label>
-      <input id="alerts-name" name="name" class="ui-text-field" placeholder="Your name" required autocomplete="name" />
-      <button type="submit" class="ui-button ui-amber">Subscribe on WhatsApp</button>
+    <span class="eyebrow">{t('alerts.eyebrow')}</span>
+    <h2 class="h-section" style="margin-top: 0">{t('alerts.title')}<span class="accent">{t('alerts.accent')}</span></h2>
+    <p class="lead" style="max-width: 520px">{t('alerts.lead')}</p>
+    <form class="alerts__form" data-alerts={s.whatsapp} data-msg={t('msg.alerts')}>
+      <label class="sr-only" for="alerts-name">{t('alerts.name')}</label>
+      <input id="alerts-name" name="name" class="ui-text-field" placeholder={t('alerts.name')} required autocomplete="name" />
+      <button type="submit" class="ui-button ui-amber">{t('alerts.submit')}</button>
     </form>
   </div>
 </div>
@@ -24,7 +26,7 @@ const s = await getSettings();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = new FormData(form).get('name');
-      const text = `Hello MSJ, please send me the daily exchange rates. My name is ${name}.`;
+      const text = (form.dataset.msg ?? '').replace('{name}', String(name));
       window.open(`https://wa.me/${form.dataset.alerts}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
   });

@@ -1,14 +1,17 @@
 ---
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
+import { useLang } from '@/i18n/page';
+
+const { t } = useLang();
 ---
 
-<Base title="Page not found">
-  <PageHero eyebrow="404" title="We couldn't find that page." lead="It may have moved. Try one of these instead.">
+<Base title={t('page.404.title')}>
+  <PageHero eyebrow="404" title={t('page.404.heading')} lead={t('page.404.lead')}>
     <div class="row" style="gap: 10px; margin-top: 28px">
-      <a class="ui-button ui-amber" href="/">Home</a>
-      <a class="ui-button ui-outline ui-white" href="/branches/">Find a branch</a>
-      <a class="ui-button ui-outline ui-white" href="/rates/">Today's rates</a>
+      <a class="ui-button ui-amber" href="/">{t('common.home')}</a>
+      <a class="ui-button ui-outline ui-white" href="/branches/">{t('common.findBranch')}</a>
+      <a class="ui-button ui-outline ui-white" href="/rates/">{t('page.404.rates')}</a>
     </div>
   </PageHero>
 </Base>

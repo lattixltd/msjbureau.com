@@ -1,14 +1,20 @@
 import { useMemo, useState } from 'react';
 import { Select, Tabs } from 'radix-ui';
 import { badge, selectTrigger, textField } from '@/lib/ui';
+import { fill } from '@/i18n/fill';
 import './rates.css';
 
 export type Rate = { code: string; name: string; buy: number; sell: number; per: number };
-type Props = { rates: Rate[]; updatedLabel: string; published: boolean; phoneDisplay: string; compact?: boolean };
+export const RATES_LABELS = [
+  'rates.title', 'rates.comingSoon', 'rates.modeLabel', 'rates.selling', 'rates.buying', 'rates.amountIn', 'rates.currency',
+  'rates.youReceive', 'rates.youPay', 'rates.per', 'rates.buySell', 'rates.sameRate', 'rates.callFor',
+] as const;
+type Labels = Record<(typeof RATES_LABELS)[number], string>;
+type Props = { rates: Rate[]; updatedLabel: string; published: boolean; phoneDisplay: string; compact?: boolean; labels: Labels };
 
 const fmt = (n: number) => n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export default function RatesCard({ rates, updatedLabel, published, phoneDisplay, compact = false }: Props) {
+export default function RatesCard({ rates, updatedLabel, published, phoneDisplay, compact = false, labels: T }: Props) {
   const [mode, setMode] = useState<'sell' | 'buy'>('sell');
   const [code, setCode] = useState(rates[0]?.code ?? 'GBP');
   const [amount, setAmount] = useState('100');
@@ -23,24 +29,24 @@ export default function RatesCard({ rates, updatedLabel, published, phoneDisplay
   return (
     <div className={`ui-card rates${compact ? ' ui-surface' : ' rates--raised'}`}>
       <div className="rates__head">
-        <h2 className="rates__title">Today's rates</h2>
-        <span className={badge({ color: published ? 'green' : 'gray' })}>{published ? updatedLabel : 'Rates coming soon'}</span>
+        <h2 className="rates__title">{T['rates.title']}</h2>
+        <span className={badge({ color: published ? 'green' : 'gray' })}>{published ? updatedLabel : T['rates.comingSoon']}</span>
       </div>
 
       <Tabs.Root value={mode} onValueChange={(v) => setMode(v as 'sell' | 'buy')}>
-        <Tabs.List className="ui-tabs-list" aria-label="What do you want to do?" style={{ marginTop: 16 }}>
-          <Tabs.Trigger className="ui-tabs-trigger" value="sell">I'm selling</Tabs.Trigger>
-          <Tabs.Trigger className="ui-tabs-trigger" value="buy">I'm buying</Tabs.Trigger>
+        <Tabs.List className="ui-tabs-list" aria-label={T['rates.modeLabel']} style={{ marginTop: 16 }}>
+          <Tabs.Trigger className="ui-tabs-trigger" value="sell">{T['rates.selling']}</Tabs.Trigger>
+          <Tabs.Trigger className="ui-tabs-trigger" value="buy">{T['rates.buying']}</Tabs.Trigger>
         </Tabs.List>
       </Tabs.Root>
 
       <div className="rates__fields">
         <label className="ui-field rates__amount">
-          Amount in {code}
+          {fill(T['rates.amountIn'], { code })}
           <input className={textField(3)} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
         </label>
         <div className="ui-field rates__cur">
-          <span id="rates-cur-label">Currency</span>
+          <span id="rates-cur-label">{T['rates.currency']}</span>
           <Select.Root value={code} onValueChange={setCode}>
             <Select.Trigger className={selectTrigger(3)} aria-labelledby="rates-cur-label">
               <Select.Value />
@@ -67,7 +73,7 @@ export default function RatesCard({ rates, updatedLabel, published, phoneDisplay
       </div>
 
       <div className="rates__result" aria-live="polite">
-        <span>{mode === 'sell' ? 'You receive' : 'You pay'}</span>
+        <span>{mode === 'sell' ? T['rates.youReceive'] : T['rates.youPay']}</span>
         <strong>{result === null ? 'D —' : `D ${fmt(result)}`}</strong>
       </div>
 
@@ -76,13 +82,13 @@ export default function RatesCard({ rates, updatedLabel, published, phoneDisplay
           <div key={r.code} className="rates__cell">
             <strong>
               {r.code}
-              {r.per !== 1 && <span className="rates__per"> per {r.per.toLocaleString('en-GB')}</span>}
+              {r.per !== 1 && <span className="rates__per"> {fill(T['rates.per'], { n: r.per.toLocaleString('en-GB') })}</span>}
             </strong>
-            <span>{published ? `Buy ${fmt(r.buy)} · Sell ${fmt(r.sell)}` : 'Buy — · Sell —'}</span>
+            <span>{fill(T['rates.buySell'], published ? { buy: fmt(r.buy), sell: fmt(r.sell) } : { buy: '—', sell: '—' })}</span>
           </div>
         ))}
       </div>
-      <p className="rates__note">{published ? 'Same rate at every branch. Set daily by head office.' : `Call ${phoneDisplay} for today's rate.`}</p>
+      <p className="rates__note">{published ? T['rates.sameRate'] : fill(T['rates.callFor'], { phone: phoneDisplay })}</p>
     </div>
   );
 }

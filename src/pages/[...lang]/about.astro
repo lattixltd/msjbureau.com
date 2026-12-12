@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { byOrder } from '@/lib/site';
+import team from '@/assets/images/team.jpg';
+import { localePaths } from '@/i18n/config';
+import { localizeEntry, loc } from '@/i18n/content';
+import { useLang } from '@/i18n/page';
+
+export const getStaticPaths = () => localePaths();
+const { lang, t } = useLang(Astro.params.lang);
+const entry = await getEntry('pages', 'about');
+if (!entry) throw new Error('src/content/pages/about.md is missing');
+const page = await localizeEntry(entry, lang);
+const { Content } = await render(page.bodyEntry);
+const people = (await getCollection('team')).sort(byOrder).map((m) => ({ data: loc(m.data, lang) }));
+---
+
+<Base title={page.data.title} description={page.data.summary} translated={page.translated}>
+  <PageHero eyebrow={page.data.eyebrow} title={t('home.aboutTitle')} accent={t('home.aboutAccent')} lead={page.data.summary} crumbs={[{ label: t('page.about.crumb') }]} />
+  <section class="section">
+    <div class="container split" style="align-items: flex-start">
+      <div class="prose"><Content /></div>
+      <Image src={team} alt={t('page.about.teamAlt')} widths={[480, 900]} sizes="(max-width: 900px) 100vw, 45vw" style="border-radius: 24px; aspect-ratio: 4 / 3; object-fit: cover; max-width: 520px" />
+    </div>
+  </section>
+  {people.length > 0 && (
+    <section class="section section--soft">
+      <div class="container">
+        <span class="eyebrow">{t('page.about.leadership')}</span>
+        <h2 class="h-section">{t('page.about.peopleTitle')}<span class="accent">{t('page.about.peopleAccent')}</span></h2>
+        <div class="grid grid--4" style="margin-top: 32px">
+          {people.map((m) => (
+            <div class="ui-card">
+              {m.data.photo ? <Image src={m.data.photo} alt={m.data.name} widths={[300, 600]} sizes="300px" class="ui-card__img" style="aspect-ratio: 1; object-position: top" /> : <div class="ui-card__img placeholder-img" style="aspect-ratio: 1">{t('common.photo')}</div>}
+              <div class="ui-card__body" style="gap: 4px">
+                <strong style="font-size: 18px">{m.data.name}</strong>
+                <span class="muted">{m.data.role}</span>
+                {m.data.email && <a href={`mailto:${m.data.email}`} style="font-size: 14px; margin-top: 6px">{m.data.email}</a>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

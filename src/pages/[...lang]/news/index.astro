@@ -3,23 +3,28 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
+import { localePaths } from '@/i18n/config';
+import { getLocalizedCollection } from '@/i18n/content';
+import { useLang } from '@/i18n/page';
 
-const posts = (await getCollection('news', (p) => !p.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+export const getStaticPaths = () => localePaths();
+const { lang, t, L } = useLang(Astro.params.lang);
+const posts = (await getLocalizedCollection('news', lang, (p) => !p.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
-<Base title="News" description="News and announcements from MSJ Bureau De Change: new branches, products and opening hours.">
-  <PageHero eyebrow="News" title="News &amp; announcements" crumbs={[{ label: 'News' }]} />
+<Base title={t('page.news.title')} description={t('page.news.description')} translated={posts.every((x) => x.translated)}>
+  <PageHero eyebrow={t('page.news.eyebrow')} title={t('page.news.heading')} crumbs={[{ label: t('page.news.title') }]} />
   <section class="section">
     <div class="container grid grid--3">
       {posts.map((p) => (
-        <a href={`/news/${p.id}/`} class="ui-card ui-surface">
+        <a href={L(`/news/${p.id}/`)} class="ui-card ui-surface">
           {p.data.image && <Image src={p.data.image} alt={p.data.imageAlt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" class="ui-card__img" />}
           <div class="ui-card__body">
             <span class="muted" style="font-size: 14px">{fmt(p.data.date)}</span>
             <strong class="ui-card__title">{p.data.title}</strong>
             <span class="muted" style="line-height: 1.55">{p.data.summary}</span>
-            <span class="ui-link" style="margin-top: auto; font-size: 14px">Read more →</span>
+            <span class="ui-link" style="margin-top: auto; font-size: 14px">{t('common.readMore')}</span>
           </div>
         </a>
       ))}

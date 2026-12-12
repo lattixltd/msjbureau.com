@@ -1,0 +1,35 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import BusinessForm from '@/components/BusinessForm.astro';
+import Faq from '@/components/react/Faq';
+import { getCollection } from 'astro:content';
+import { localePaths } from '@/i18n/config';
+import { loc } from '@/i18n/content';
+import { useLang } from '@/i18n/page';
+
+export const getStaticPaths = () => localePaths();
+const { lang, t } = useLang(Astro.params.lang);
+const faqs = (await getCollection('faqs', (f) => f.data.topic === 'business' || f.data.topic === 'exchange')).map((f) => {
+  const d = loc(f.data, lang);
+  return { id: f.id, question: d.question, answer: d.answer };
+});
+---
+
+<Base title={t('page.business.title')} description={t('page.business.description')}>
+  <PageHero eyebrow={t('page.business.eyebrow')} title={t('page.business.heading')} accent={t('page.business.accent')} lead={t('page.business.lead')} crumbs={[{ label: t('nav.business') }]} />
+  <section class="section">
+    <div class="container"><BusinessForm /></div>
+  </section>
+  <section class="section" style="padding-top: 0">
+    <div class="container grid grid--3">
+      <div class="ui-card ui-surface" style="padding: 28px; gap: 10px"><span class="ui-badge ui-caps">{t('page.business.exchangeTag')}</span><strong class="ui-card__title">{t('page.business.exchangeTitle')}</strong><p class="muted" style="line-height: 1.6">{t('page.business.exchangeText')}</p></div>
+      <div class="ui-card ui-surface" style="padding: 28px; gap: 10px"><span class="ui-badge ui-caps ui-amber">{t('page.business.paymentsTag')}</span><strong class="ui-card__title">{t('page.business.paymentsTitle')}</strong><p class="muted" style="line-height: 1.6">{t('page.business.paymentsText')}</p></div>
+      <div class="ui-card ui-surface" style="padding: 28px; gap: 10px"><span class="ui-badge ui-caps ui-green">{t('page.business.supportTag')}</span><strong class="ui-card__title">{t('page.business.supportTitle')}</strong><p class="muted" style="line-height: 1.6">{t('page.business.supportText')}</p></div>
+    </div>
+    <div class="container" style="margin-top: 56px; max-width: 820px">
+      <h2 style="font-size: 26px; margin-bottom: 12px">{t('common.questions')}</h2>
+      <Faq client:visible items={faqs} />
+    </div>
+  </section>
+</Base>

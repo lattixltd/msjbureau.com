@@ -9,23 +9,31 @@ import BusinessForm from '@/components/BusinessForm.astro';
 import HelpCards from '@/components/HelpCards.astro';
 import RateAlerts from '@/components/RateAlerts.astro';
 import { byOrder, getBranchViews, getRatesProps, getSettings, waHref } from '@/lib/site';
+import { localePaths } from '@/i18n/config';
+import { getLocalizedCollection, loc } from '@/i18n/content';
+import { finderI18n, ratesI18n } from '@/i18n/islands';
+import { useLang } from '@/i18n/page';
 import cash from '@/assets/images/cash.jpg';
 import teller from '@/assets/images/teller.jpg';
 import shopfront from '@/assets/images/shopfront.jpg';
 
-const s = await getSettings();
-const ratesProps = await getRatesProps();
-const { branches, regions } = await getBranchViews();
-const services = (await getCollection('services', (x) => x.data.featured)).sort(byOrder);
+export const getStaticPaths = () => localePaths();
+
+const { lang, t, L } = useLang(Astro.params.lang);
+const s = await getSettings(lang);
+const ratesProps = await getRatesProps(lang);
+const { branches, regions } = await getBranchViews(lang);
+const services = (await getLocalizedCollection('services', lang, (x) => x.data.featured)).sort(byOrder);
 const partners = await getCollection('partners');
-const categories = new Map((await getCollection('productCategories')).map((c) => [c.id, c.data.name]));
-const products = (await getCollection('products', (p) => !p.data.draft)).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order).slice(0, 3);
-const testimonial = (await getCollection('testimonials', (t) => t.data.published))[0];
+const categories = new Map((await getCollection('productCategories')).map((c) => [c.id, loc(c.data, lang).name]));
+const products = (await getLocalizedCollection('products', lang, (p) => !p.data.draft)).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order).slice(0, 3);
+const testimonialEntry = (await getCollection('testimonials', (x) => x.data.published))[0];
+const testimonial = testimonialEntry && { data: loc(testimonialEntry.data, lang) };
 const regionCount = regions.filter((r) => r.count > 0).length;
 const years = new Date().getFullYear() - s.since;
 ---
 
-<Base>
+<Base translated={services.every((x) => x.translated)}>
   <!-- Hero -->
   <section class="hero on-dark ui-dark">
     <Image src={cash} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="hero__bg" />
@@ -36,18 +44,16 @@ const years = new Date().getFullYear() - s.since;
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f2b233" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4z"></path><path d="m9 12 2 2 4-4"></path></svg>
           {s.regulator}
         </span>
-        <h1 class="h-display" style="margin-top: 24px">Exchange, send &amp; receive<span class="accent">at {branches.length} branches nationwide.</span></h1>
-        <p class="lead" style="margin-top: 24px; max-width: 560px">
-          Today's rates, YOBAL transfers, Western Union, MoneyGram, RIA and Small World pay-outs, and now products — all at a branch close to you.
-        </p>
+        <h1 class="h-display" style="margin-top: 24px">{t('home.heroTitle')}<span class="accent">{t('home.heroAccent', { count: branches.length })}</span></h1>
+        <p class="lead" style="margin-top: 24px; max-width: 560px">{t('home.heroLead')}</p>
         <div class="row" style="gap: 12px; margin-top: 32px">
-          <a href="#branches" class="ui-button ui-amber">Find my nearest branch →</a>
-          <a href="#help" class="ui-button ui-outline ui-white">How to collect money</a>
+          <a href="#branches" class="ui-button ui-amber">{t('home.heroCta')}</a>
+          <a href="#help" class="ui-button ui-outline ui-white">{t('home.heroCollect')}</a>
         </div>
-        <p class="hero__meta"><span>Since {s.since}</span><span>{regionCount} regions, Banjul to Fatoto</span><span>Same rate at every branch</span></p>
+        <p class="hero__meta"><span>{t('home.since', { year: s.since })}</span><span>{t('home.regionsSpan', { count: regionCount })}</span><span>{t('home.sameRate')}</span></p>
       </div>
       <div class="hero__rates">
-        <RatesCard client:load {...ratesProps} phoneDisplay={s.phoneDisplay} />
+        <RatesCard client:load {...ratesProps} {...ratesI18n(lang)} phoneDisplay={s.phoneDisplay} />
       </div>
     </div>
   </section>
@@ -56,27 +62,25 @@ const years = new Date().getFullYear() - s.since;
   <section class="section">
     <div class="container split">
       <div class="about__media">
-        <Image src={teller} alt="An MSJ cashier serving at a branch counter" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" class="about__img" />
-        <span class="about__flag">Since {s.since}</span>
+        <Image src={teller} alt={t('home.tellerAlt')} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" class="about__img" />
+        <span class="about__flag">{t('home.since', { year: s.since })}</span>
         <div class="about__stats">
-          <div><strong>{branches.length}</strong><span>branches</span></div>
-          <div><strong>{regionCount}</strong><span>regions</span></div>
-          <div><strong style="color: var(--amber)">{years}+</strong><span>years serving</span></div>
+          <div><strong>{branches.length}</strong><span>{t('home.statBranches')}</span></div>
+          <div><strong>{regionCount}</strong><span>{t('home.statRegions')}</span></div>
+          <div><strong style="color: var(--amber)">{years}+</strong><span>{t('home.statYears')}</span></div>
         </div>
       </div>
       <div>
-        <span class="eyebrow">About MSJ</span>
-        <h2 class="h-section">The Gambia's money mover,<span class="accent">close to home.</span></h2>
-        <p class="lead" style="margin-top: 20px; font-size: 17px; line-height: 1.7">
-          MSJ Bureau De Change has served individuals and businesses since {s.since} — exchanging currency, sending and receiving money, and reaching towns where few others go. Fatoto and Basse are served as well as Serrekunda.
-        </p>
+        <span class="eyebrow">{t('home.aboutEyebrow')}</span>
+        <h2 class="h-section">{t('home.aboutTitle')}<span class="accent">{t('home.aboutAccent')}</span></h2>
+        <p class="lead" style="margin-top: 20px; font-size: 17px; line-height: 1.7">{t('home.aboutLead', { since: s.since })}</p>
         <div class="about__mission">
           <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2b233" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span>
-          <p><strong>Our mission:</strong> outstanding rates and fast, reliable transfers in places held back by distance.</p>
+          <p><strong>{t('home.missionLabel')}</strong> {t('home.missionText')}</p>
         </div>
         <div class="row" style="gap: 12px 20px; align-items: center; margin-top: 28px">
-          <a href="/about/" class="ui-button">More about us →</a>
-          <span class="muted" style="font-size: 14px; font-weight: 600">Agent for {partners.filter((p) => !p.data.own).map((p) => p.data.name).join(' · ')}</span>
+          <a href={L('/about/')} class="ui-button">{t('home.moreAbout')}</a>
+          <span class="muted" style="font-size: 14px; font-weight: 600">{t('home.agentFor', { partners: partners.filter((p) => !p.data.own).map((p) => p.data.name).join(' · ') })}</span>
         </div>
       </div>
     </div>
@@ -87,20 +91,20 @@ const years = new Date().getFullYear() - s.since;
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Services</span>
-          <h2 class="h-section">Every way to move money,<span class="accent">at every branch.</span></h2>
+          <span class="eyebrow">{t('home.servicesEyebrow')}</span>
+          <h2 class="h-section">{t('home.servicesTitle')}<span class="accent">{t('home.servicesAccent')}</span></h2>
         </div>
-        <p>No account needed. Walk in with your ID and we'll take care of the rest. <a href="/services/" class="ui-link">All services →</a></p>
+        <p>{t('home.servicesLead')} <a href={L('/services/')} class="ui-link">{t('home.allServices')}</a></p>
       </div>
       <div class="grid grid--3">
         {services.map((sv) => (
-          <a href={`/services/${sv.id}/`} class="ui-card">
+          <a href={L(`/services/${sv.id}/`)} class="ui-card">
             {sv.data.image && <Image src={sv.data.image} alt={sv.data.imageAlt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" class="ui-card__img" />}
             <div class="ui-card__body">
               <span class={`ui-badge ui-caps ui-${sv.data.tone}`}>{sv.data.tag}</span>
               <strong class="ui-card__title">{sv.data.title}</strong>
               <span class="muted" style="line-height: 1.55; font-size: 15px">{sv.data.summary}</span>
-              <span class="ui-link" style="margin-top: auto; padding-top: 6px; font-size: 14px">Learn more →</span>
+              <span class="ui-link" style="margin-top: auto; padding-top: 6px; font-size: 14px">{t('common.learnMore')}</span>
             </div>
           </a>
         ))}
@@ -113,15 +117,15 @@ const years = new Date().getFullYear() - s.since;
     <div class="container">
       <div class="section-head" style="margin-bottom: 28px">
         <div>
-          <span class="eyebrow">Branches</span>
-          <h2 class="h-section" style="font-size: clamp(34px, 4.6vw, 48px)">From Banjul to Fatoto,<span class="accent">there's one near you.</span></h2>
+          <span class="eyebrow">{t('home.branchesEyebrow')}</span>
+          <h2 class="h-section" style="font-size: clamp(34px, 4.6vw, 48px)">{t('home.branchesTitle')}<span class="accent">{t('home.branchesAccent')}</span></h2>
         </div>
-        <p style="color: var(--on-dark)">Most branches open Monday–Saturday 8:00–18:00. Branches in the tourism area stay open late, and several open on Sundays.</p>
+        <p style="color: var(--on-dark)">{t('home.branchesLead')}</p>
       </div>
-      <BranchFinder client:visible branches={branches} regions={regions} whatsapp={s.whatsapp} />
+      <BranchFinder client:visible branches={branches} regions={regions} whatsapp={s.whatsapp} {...finderI18n(lang)} />
       <div class="row" style="justify-content: space-between; gap: 12px; margin-top: 24px">
-        <a href="/branches/" class="ui-link">See all {branches.length} branches →</a>
-        <a href={waHref(s.whatsapp, 'Hello MSJ, which branch is nearest to me?')} target="_blank" rel="noopener" style="color: var(--on-dark); font-weight: 600">Not sure which branch? Ask us on WhatsApp →</a>
+        <a href={L('/branches/')} class="ui-link">{t('home.seeAllBranches', { count: branches.length })}</a>
+        <a href={waHref(s.whatsapp, t('msg.nearestBranch', { place: t('msg.me') }))} target="_blank" rel="noopener" style="color: var(--on-dark); font-weight: 600">{t('home.notSure')}</a>
       </div>
     </div>
   </section>
@@ -132,10 +136,10 @@ const years = new Date().getFullYear() - s.since;
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">New at MSJ</span>
-            <h2 class="h-section">See it online,<span class="accent">collect it at your branch.</span></h2>
+            <span class="eyebrow">{t('home.productsEyebrow')}</span>
+            <h2 class="h-section">{t('home.productsTitle')}<span class="accent">{t('home.productsAccent')}</span></h2>
           </div>
-          <p>Reserve on WhatsApp and pick up at the branch you choose. <a href="/products/" class="ui-link">All products →</a></p>
+          <p>{t('home.productsLead')} <a href={L('/products/')} class="ui-link">{t('home.allProducts')}</a></p>
         </div>
         <div class="grid grid--4">
           {products.map((p, i) => (
@@ -151,11 +155,11 @@ const years = new Date().getFullYear() - s.since;
     <section class="section" style="padding-top: 0">
       <div class="container split">
         <div class="quote__media">
-          <Image src={shopfront} alt="An MSJ branch shopfront" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" class="quote__img" />
-          <div class="quote__chip"><span class="eyebrow" style="color: var(--amber); font-size: 11px">Our branches</span><span>Open six days a week · some on Sundays</span></div>
+          <Image src={shopfront} alt={t('home.shopfrontAlt')} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" class="quote__img" />
+          <div class="quote__chip"><span class="eyebrow" style="color: var(--amber); font-size: 11px">{t('home.ourBranches')}</span><span>{t('home.openSixDays')}</span></div>
         </div>
         <figure class="quote">
-          <span class="eyebrow">What customers say</span>
+          <span class="eyebrow">{t('home.customersSay')}</span>
           <svg width="44" height="44" viewBox="0 0 24 24" fill="#f2b233" aria-hidden="true" style="margin-top: 18px"><path d="M7 7h4v4c0 3-1.5 5-4 6l-1-1.5c1.5-.8 2.3-2 2.4-3.5H7V7zm7 0h4v4c0 3-1.5 5-4 6l-1-1.5c1.5-.8 2.3-2 2.4-3.5H14V7z"></path></svg>
           <blockquote>{testimonial.data.quote}</blockquote>
           <figcaption>
@@ -176,8 +180,8 @@ const years = new Date().getFullYear() - s.since;
   <section id="help" class="section" style="padding-top: 0">
     <div class="container">
       <div style="text-align: center; max-width: 720px; margin: 0 auto 40px">
-        <span class="eyebrow">Help</span>
-        <h2 class="h-section">Everything you need<span class="accent">before you visit.</span></h2>
+        <span class="eyebrow">{t('home.helpEyebrow')}</span>
+        <h2 class="h-section">{t('home.helpTitle')}<span class="accent">{t('home.helpAccent')}</span></h2>
       </div>
       <HelpCards />
     </div>

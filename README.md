@@ -36,9 +36,39 @@ The build fails with a clear message if a content file is missing a required fie
 
 The schema for every collection is in `src/content.config.ts`.
 
+## Languages (English, Wolof, Mandinka)
+
+Every page exists in three languages: English at `/`, Wolof at `/wo/` and Mandinka at `/mnk/` (e.g. `/wo/branches/basse/`).
+The language dropdown in the header (next to the menu button on phones) keeps you on the same page.
+Anything not yet translated shows in English, and the page shows a small "translation coming soon" notice until that language is complete.
+
+**Interface text** (menus, buttons, headings, form labels): `src/content/translations/en.json` is the master list.
+Translate by adding the same keys to `wo.json` or `mnk.json` — any key you leave out stays in English. Keep `{placeholders}` as they are:
+
+```json
+{ "nav.rates": "…", "home.heroAccent": "… {count} …" }
+```
+
+**Page text** (services, text pages, news, products, jobs): create a file with the same name under
+`src/content/translations/<lang>/<collection>/`, e.g. `src/content/translations/wo/services/exchange.md`.
+Put only the text fields in the front matter (`title`, `summary`, `short`, `tag`, `eyebrow`, `name`, `imageAlt`, `location`) and the translated body below.
+Images, prices and order come from the English file.
+
+**JSON text** (FAQs, regions, product categories, partners, team roles, testimonials, rate names, site tagline/description): add an `i18n` block to the entry:
+
+```json
+{ "id": "collect-id", "question": "What do I need…?", "answer": "…", "i18n": { "wo": { "question": "…", "answer": "…" } } }
+```
+
+**Hide a language** until it is ready: set `listed: false` for it in `src/i18n/config.ts`. Its pages are still built but the switcher and search-engine links leave it out.
+
+Translations must come from MSJ or a native speaker — don't machine-translate money and safety instructions.
+WhatsApp messages sent to MSJ (`msg.*` keys) are translatable too; leave them in English if staff prefer to receive English.
+
 ## How it's built
 
-- `src/pages/` — one file per route. Branch, service, product and news pages are generated from content.
+- `src/pages/[...lang]/` — one file per route, built once per language. Branch, service, product and news pages are generated from content.
+- `src/i18n/` — language list, translation lookup (`getT`) and content helpers (`getLocalizedCollection`, `loc`).
 - `src/components/react/` — the few interactive parts, each a React island built on Radix primitives: `RatesCard` (Tabs, Select), `BranchFinder` (ToggleGroup, Toggle), `Faq` (Accordion), `MobileNav` (Dialog). Only these ship JavaScript.
 - Everything else is static HTML.
 - `src/lib/hours.ts` — "open now" logic (Gambia is GMT all year, so it uses UTC).
