@@ -1,0 +1,7 @@
+[
+  { "id": "yobal", "name": "YOBAL", "own": true, "summary": "MSJ's own transfer service. Send to any town in The Gambia from Germany, Sweden, the USA, Canada and Spain." },
+  { "id": "western-union", "name": "Western Union", "summary": "Receive Western Union transfers at every MSJ branch." },
+  { "id": "moneygram", "name": "MoneyGram", "summary": "Collect MoneyGram transfers from any of our branches." },
+  { "id": "ria", "name": "RIA", "summary": "Fast, secure RIA transfers at every branch." },
+  { "id": "small-world", "name": "Small World", "summary": "Small World international transfers, paid out at any branch." }
+]

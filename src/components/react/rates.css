@@ -1,0 +1,17 @@
+/* Layout only — component looks come from src/styles/ui.css */
+.rates { padding: 26px; }
+.rates--raised { box-shadow: var(--shadow-6); }
+.rates__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rates__title { font-size: 19px; letter-spacing: -0.01em; }
+.rates__fields { display: flex; gap: 10px; margin-top: 14px; }
+.rates__amount { flex: 1 1 0; min-width: 0; color: var(--gray-11); font-size: 13px; }
+.rates__cur { flex: 0 0 116px; color: var(--gray-11); font-size: 13px; }
+.rates__result { margin-top: 12px; background: var(--accent-9); color: #fff; border-radius: var(--radius-4); padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rates__result span { font-size: 14px; color: var(--dark-12); }
+.rates__result strong { font-size: 26px; font-variant-numeric: tabular-nums; }
+.rates__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.rates__cell { border: 1px solid var(--slate-4); border-radius: var(--radius-3); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.rates__cell strong { font-size: 14px; }
+.rates__cell span { font-size: 13px; color: var(--gray-11); font-variant-numeric: tabular-nums; }
+.rates__cell .rates__per { font-size: 11px; font-weight: 600; }
+.rates__note { margin-top: 12px; font-size: 12px; color: var(--gray-11); }

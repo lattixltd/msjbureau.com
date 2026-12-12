@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import office from '@/assets/images/office.jpg';
+import { getSettings } from '@/lib/site';
+
+const s = await getSettings();
+---
+
+<div class="biz">
+  <div class="biz__img">
+    <Image src={office} alt="An MSJ account manager at his desk" widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 50vw" />
+    <span class="biz__chip">Call back within one working day</span>
+  </div>
+  <div class="biz__body">
+    <span class="eyebrow" style="color: var(--amber-text)">MSJ for business</span>
+    <h2 class="biz__title">Bulk exchange, supplier payments and a named account manager.</h2>
+    <p class="muted" style="font-size: 17px; line-height: 1.6">
+      For importers, hotels, NGOs and traders who move money every week. Tell us what you need and we'll call you back within one working day.
+    </p>
+    <form class="biz__form" data-wa={s.whatsapp}>
+      <label class="ui-field">Business name<input class="ui-text-field" name="business" required autocomplete="organization" /></label>
+      <label class="ui-field">Phone or WhatsApp<input class="ui-text-field" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+220" /></label>
+      <label class="ui-field biz__full">
+        What do you need?
+        <select class="ui-select-trigger" name="need">
+          <option>Bulk currency exchange</option>
+          <option>Supplier payments</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <button type="submit" class="ui-button biz__full">Request a call back</button>
+      <p class="biz__full biz__hint">Sends your request to our business team on WhatsApp.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-wa]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const text = `Hello MSJ, please call me back about business services.\nBusiness: ${d.get('business')}\nPhone: ${d.get('phone')}\nNeed: ${d.get('need')}`;
+      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  });
+</script>
+
+<style>
+  .biz { background: var(--bg-soft); border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap; }
+  .biz__img { flex: 1 1 420px; min-width: 0; position: relative; min-height: 360px; }
+  .biz__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .biz__chip { position: absolute; left: 20px; top: 20px; background: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px; }
+  .biz__body { flex: 1 1 460px; min-width: 0; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 14px; }
+  .biz__title { font-size: clamp(28px, 3vw, 36px); line-height: 1.15; }
+  .biz__form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px; }
+  .biz__full { grid-column: 1 / -1; }
+  .biz__hint { font-size: 13px; color: var(--muted); }
+</style>

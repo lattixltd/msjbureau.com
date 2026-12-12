@@ -1,0 +1,979 @@
+[
+  {
+    "id": "banjul-a",
+    "name": "Banjul A",
+    "region": "banjul",
+    "town": "Banjul",
+    "landmark": "Opposite Albert Market",
+    "phones": [
+      "3848569"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "bambo-head-office",
+    "name": "Bambo Head Office",
+    "region": "kmc",
+    "town": "Serrekunda",
+    "landmark": "At The Traffic Light",
+    "phones": [
+      "4396666",
+      "4396000",
+      "7885046"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": true
+  },
+  {
+    "id": "bb-bakotou-hotel",
+    "name": "B.B Bakotou Hotel",
+    "region": "kmc",
+    "town": "Kotu",
+    "landmark": "Kotu",
+    "phones": [
+      "7641402"
+    ],
+    "hours": {
+      "mon": "08:00-23:00",
+      "tue": "08:00-23:00",
+      "wed": "08:00-23:00",
+      "thu": "08:00-23:00",
+      "fri": "08:00-23:00",
+      "sat": "08:00-23:00",
+      "sun": "08:00-23:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "bb-kombo-beach",
+    "name": "B.B Kombo Beach",
+    "region": "kmc",
+    "town": "Kotu",
+    "landmark": "Kotu",
+    "phones": [
+      "7009332"
+    ],
+    "hours": {
+      "mon": "08:00-22:00",
+      "tue": "08:00-22:00",
+      "wed": "08:00-22:00",
+      "thu": "08:00-22:00",
+      "fri": "08:00-22:00",
+      "sat": "08:00-22:00",
+      "sun": "08:00-22:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "bakau-a",
+    "name": "Bakau A",
+    "region": "kmc",
+    "town": "Bakau",
+    "landmark": "Cape Point Banjul Highway",
+    "phones": [
+      "3848585"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "bartez",
+    "name": "Bartez",
+    "region": "kmc",
+    "town": "Serrekunda",
+    "landmark": "Around Banjul Garage",
+    "phones": [
+      "7195165"
+    ],
+    "hours": {
+      "mon": "08:00-19:00",
+      "tue": "08:00-19:00",
+      "wed": "08:00-19:00",
+      "thu": "08:00-19:00",
+      "fri": "08:00-19:00",
+      "sat": "08:00-19:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "bundung-a",
+    "name": "Bundung A",
+    "region": "kmc",
+    "town": "Bundung",
+    "landmark": "After TrustBank",
+    "phones": [
+      "3848568"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "churchills-town",
+    "name": "Churchill’s Town",
+    "region": "kmc",
+    "town": "Serrekunda",
+    "landmark": "Next To Reliance",
+    "phones": [
+      "3848586"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "kanifing-a",
+    "name": "Kanifing A",
+    "region": "kmc",
+    "town": "Kanifing",
+    "landmark": "Kanifing Estate Garage",
+    "phones": [
+      "7370021"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "kololi-a",
+    "name": "Kololi A",
+    "region": "kmc",
+    "town": "Kololi",
+    "landmark": "Palma Highway",
+    "phones": [
+      "3812310"
+    ],
+    "hours": {
+      "mon": "08:00-20:00",
+      "tue": "08:00-20:00",
+      "wed": "08:00-20:00",
+      "thu": "08:00-20:00",
+      "fri": "08:00-20:00",
+      "sat": "08:00-20:00",
+      "sun": "08:00-20:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "kololi-highway",
+    "name": "Kololi Highway",
+    "region": "kmc",
+    "town": "Kololi",
+    "landmark": "New Senegambia Highway",
+    "phones": [
+      "7484233"
+    ],
+    "hours": {
+      "mon": "08:00-20:00",
+      "tue": "08:00-20:00",
+      "wed": "08:00-20:00",
+      "thu": "08:00-20:00",
+      "fri": "08:00-20:00",
+      "sat": "08:00-20:00",
+      "sun": "08:00-20:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "kotu-highway",
+    "name": "Kotu Highway",
+    "region": "kmc",
+    "town": "Kotu",
+    "landmark": "Next To Manjai Lodge",
+    "phones": [
+      "3848597"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "latrikunda-sabiji",
+    "name": "Latrikunda Sabiji",
+    "region": "kmc",
+    "town": "Latrikunda",
+    "landmark": "Opposite Photo Star",
+    "phones": [
+      "3848581"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "manjai-a",
+    "name": "Manjai A",
+    "region": "kmc",
+    "town": "Manjai Kunda",
+    "landmark": "Adjacent To The Police",
+    "phones": [
+      "3848599"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "sanchaba-a",
+    "name": "Sanchaba A",
+    "region": "kmc",
+    "town": "Sanchaba",
+    "landmark": "Sanchaba Junction Ba",
+    "phones": [
+      "3848598"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "senegambia-a",
+    "name": "Senegambia A",
+    "region": "kmc",
+    "town": "Senegambia TDA",
+    "landmark": "Opposite Ali Baba Restaurant",
+    "phones": [
+      "3848584"
+    ],
+    "hours": {
+      "mon": "08:00-22:00",
+      "tue": "08:00-22:00",
+      "wed": "08:00-22:00",
+      "thu": "08:00-22:00",
+      "fri": "08:00-22:00",
+      "sat": "08:00-22:00",
+      "sun": "08:00-22:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "senegambia-b",
+    "name": "Senegambia B",
+    "region": "kmc",
+    "town": "Senegambia TDA",
+    "landmark": "Opposite Gtbank",
+    "phones": [
+      "7436209"
+    ],
+    "hours": {
+      "mon": "08:00-21:30",
+      "tue": "08:00-21:30",
+      "wed": "08:00-21:30",
+      "thu": "08:00-21:30",
+      "fri": "08:00-21:30",
+      "sat": "08:00-21:30",
+      "sun": "08:00-21:30"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "serekunda-market",
+    "name": "Serekunda Market",
+    "region": "kmc",
+    "town": "Serrekunda",
+    "landmark": "Opposite Hydara Plaza",
+    "phones": [
+      "3848575"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": "08:00-18:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "sunu-kerr",
+    "name": "Sunu Kerr",
+    "region": "kmc",
+    "town": "Serrekunda",
+    "landmark": "Adjacent FIB Bank",
+    "phones": [
+      "3301701"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "tallinding-a",
+    "name": "Tallinding A",
+    "region": "kmc",
+    "town": "Tallinding",
+    "landmark": "Tallinding Market",
+    "phones": [
+      "2168769"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "brikama-a",
+    "name": "Brikama A",
+    "region": "west-coast",
+    "town": "Brikama",
+    "landmark": "Sonko Jileng Building",
+    "phones": [
+      "3848590"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "brikama-b",
+    "name": "Brikama B",
+    "region": "west-coast",
+    "town": "Brikama",
+    "landmark": "Opposite Gtbank",
+    "phones": [
+      "3291638"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": "08:00-18:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "brikama-c",
+    "name": "Brikama C",
+    "region": "west-coast",
+    "town": "Brikama",
+    "landmark": "Brikama Market",
+    "phones": [
+      "3848589"
+    ],
+    "hours": {
+      "mon": "08:00-20:00",
+      "tue": "08:00-20:00",
+      "wed": "08:00-20:00",
+      "thu": "08:00-20:00",
+      "fri": "08:00-20:00",
+      "sat": "08:00-20:00",
+      "sun": "08:00-20:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "brusubi",
+    "name": "Brusubi",
+    "region": "west-coast",
+    "town": "Brusubi",
+    "landmark": "Opposite Nawec",
+    "phones": [
+      "3848600"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "gunjur",
+    "name": "Gunjur",
+    "region": "west-coast",
+    "town": "Gunjur",
+    "landmark": "Gunjur Market",
+    "phones": [
+      "3848594"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": "08:00-18:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "nema-kunku-a",
+    "name": "Nema Kunku A",
+    "region": "west-coast",
+    "town": "Nema Kunku",
+    "landmark": "Nema Alkali",
+    "phones": [
+      "3848573"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "sukuta-a",
+    "name": "Sukuta A",
+    "region": "west-coast",
+    "town": "Sukuta",
+    "landmark": "Opposite Basiru Jawara Mosque",
+    "phones": [
+      "3848588"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "tanji-a",
+    "name": "Tanji A",
+    "region": "west-coast",
+    "town": "Tanji Market",
+    "landmark": "Tanji Market",
+    "phones": [
+      "3719309"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "tujereng-a",
+    "name": "Tujereng A",
+    "region": "west-coast",
+    "town": "Tujereng",
+    "landmark": "Opposite The Police Station",
+    "phones": [
+      "3848592"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "turntable",
+    "name": "Turntable",
+    "region": "west-coast",
+    "town": "Brusubi",
+    "landmark": "Opposite Afrimeed",
+    "phones": [
+      "3848564"
+    ],
+    "hours": {
+      "mon": "08:00-18:30",
+      "tue": "08:00-18:30",
+      "wed": "08:00-18:30",
+      "thu": "08:00-18:30",
+      "fri": "08:00-18:30",
+      "sat": "08:00-18:30",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "wellingara-a",
+    "name": "Wellingara A",
+    "region": "west-coast",
+    "town": "Wellingara",
+    "landmark": "Opposite The Police Station",
+    "phones": [
+      "3848587"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "bansang-a",
+    "name": "Bansang A",
+    "region": "central-river",
+    "town": "Bansang",
+    "landmark": "Bansang Garage",
+    "phones": [
+      "3848574"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "brikama-ba-a",
+    "name": "Brikama Ba A",
+    "region": "central-river",
+    "town": "Brikama Ba",
+    "landmark": "Opposite Gamtel Junction",
+    "phones": [
+      "3848567"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "jarra-soma",
+    "name": "Jarra Soma",
+    "region": "lower-river",
+    "town": "Soma",
+    "landmark": "Kiang Garage",
+    "phones": [
+      "3848565"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "barra-a",
+    "name": "Barra A",
+    "region": "north-bank",
+    "town": "Barra",
+    "landmark": "Opposite Garage",
+    "phones": [
+      "3848591"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "farafenni-a",
+    "name": "Farafenni A",
+    "region": "north-bank",
+    "town": "Farafenni",
+    "landmark": "Opposite Gampost",
+    "phones": [
+      "3848566"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "basse",
+    "name": "Basse",
+    "region": "upper-river",
+    "town": "Basse URR",
+    "landmark": "Opposite Standard Chartered Bank",
+    "phones": [
+      "3848595"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": null
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "basse-highway",
+    "name": "Basse Highway",
+    "region": "upper-river",
+    "town": "Basse URR",
+    "landmark": "Basse Highway",
+    "phones": [
+      "7933780"
+    ],
+    "hours": {
+      "mon": "08:00-19:00",
+      "tue": "08:00-19:00",
+      "wed": "08:00-19:00",
+      "thu": "08:00-19:00",
+      "fri": "08:00-19:00",
+      "sat": "08:00-19:00",
+      "sun": "08:00-19:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  },
+  {
+    "id": "fatoto",
+    "name": "Fatoto",
+    "region": "upper-river",
+    "town": "Fatoto",
+    "landmark": "Fatoto Market",
+    "phones": [
+      "7460099"
+    ],
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-18:00",
+      "fri": "08:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": "08:00-18:00"
+    },
+    "services": [
+      "exchange",
+      "yobal",
+      "partner-payouts"
+    ],
+    "headOffice": false
+  }
+]

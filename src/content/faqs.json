@@ -1,0 +1,11 @@
+[
+  { "id": "account", "topic": "general", "home": true, "order": 1, "question": "Do I need an account to use MSJ?", "answer": "No. Walk into any branch with a valid ID and we will serve you." },
+  { "id": "sunday", "topic": "general", "home": true, "order": 2, "question": "Which branches open on Sunday?", "answer": "Several branches in Senegambia, Kololi, Kotu, Brikama, Gunjur, Basse and Fatoto open every day. In the branch finder, choose \"Open Sundays\"." },
+  { "id": "same-rate", "topic": "exchange", "order": 3, "question": "Is the exchange rate the same at every branch?", "answer": "Yes. Head office sets the rate each morning and every branch uses it." },
+  { "id": "currencies", "topic": "exchange", "order": 4, "question": "Which currencies can I exchange?", "answer": "British pounds, euros, US dollars and CFA francs, in cash, at every branch." },
+  { "id": "collect-bring", "topic": "collect", "order": 5, "question": "What do I need to collect money?", "answer": "A valid ID (national ID card, passport or driving licence), the reference number the sender gave you (MTCN, PIN or YOBAL code), and the sender's name and country exactly as they entered it." },
+  { "id": "yobal-countries", "topic": "send", "order": 6, "question": "Where can YOBAL transfers be sent from?", "answer": "YOBAL works from Germany, Sweden, the USA, Canada and Spain to any MSJ branch in The Gambia. Sender and receiver both get an SMS confirmation." },
+  { "id": "reserve", "topic": "products", "home": true, "order": 7, "question": "Can I reserve a product and collect it at my branch?", "answer": "Yes. Ask us on WhatsApp, choose the branch nearest you, and we will tell you when it is ready." },
+  { "id": "scam", "topic": "safety", "home": true, "order": 8, "question": "How do I report a suspected scam?", "answer": "Call head office on (+220) 439 6666. MSJ staff will never ask for your transfer reference by phone. Never send money to someone you have not met in person." },
+  { "id": "business", "topic": "business", "order": 9, "question": "Do you work with businesses?", "answer": "Yes. We handle bulk currency exchange and supplier payments for importers, hotels, NGOs and traders. Request a call back on the Business page." }
+]

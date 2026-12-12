@@ -1,0 +1,35 @@
+/* Layout only — component looks come from src/styles/ui.css */
+.bf { color: #fff; }
+.bf__search { background: #fff; border-radius: 16px; padding: 6px; display: flex; gap: 6px; max-width: 640px; }
+.bf__search-field { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--navy); min-width: 0; }
+.bf__search-field input { border: 0; outline: 0; flex: 1; font-size: 16px; padding: 12px 0; min-width: 0; color: var(--ink); background: transparent; }
+.bf__map { background: var(--navy-800); border: 1px solid var(--line-dark); border-radius: 24px; padding: 24px 28px 22px; margin-top: 28px; }
+.bf__map-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; align-items: center; }
+.bf__map-head strong { font-size: 18px; }
+.bf__map-head span { font-size: 14px; color: var(--on-dark-2); }
+.bf__svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+.bf__svg text { fill: #fff; font-size: 15px; font-weight: 700; font-family: var(--font); pointer-events: none; }
+.bf__dot { cursor: pointer; }
+.bf__dot circle { transition: r 0.2s, fill 0.2s; }
+.bf__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.bf__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 36px; }
+.bf__heading { font-size: 24px; }
+.bf__n { color: var(--on-dark-2); font-weight: 600; }
+.bf__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.bf__list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.bf__card { background: #fff; color: var(--ink); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.bf__card-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.bf__card .bf__name { font-size: 18px; font-weight: 800; color: var(--gray-12); }
+.bf__where { color: var(--muted); margin-top: 4px; font-size: 15px; }
+.bf__meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-2); }
+.bf__pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.bf__actions { display: flex; gap: 8px; margin-top: 4px; }
+.bf__actions .ui-button { flex: 1; padding-inline: 8px; }
+.bf__empty { margin-top: 18px; background: var(--navy-800); border: 1px dashed var(--line-dark); border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.bf__more { display: inline-block; margin-top: 20px; }
+
+@media (max-width: 640px) {
+  .bf__svg, .bf__map-head span { display: none; }
+  .bf__map { padding: 18px; }
+  .bf__chips { margin-top: 12px; }
+}

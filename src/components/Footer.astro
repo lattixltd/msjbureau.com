@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/msj-logo.jpg';
+import { footerNav } from '@/lib/nav';
+import { getSettings, telHref, waHref } from '@/lib/site';
+import { getCollection } from 'astro:content';
+
+const s = await getSettings();
+const branchCount = (await getCollection('branches')).length;
+const year = new Date().getFullYear();
+---
+
+<footer class="ftr">
+  <div class="container ftr__grid">
+    <div class="stack" style="gap: 14px">
+      <span class="ftr__logo"><Image src={logo} alt={s.name} height={40} widths={[120, 240]} sizes="120px" /></span>
+      <p>Exchange, transfers and products at {branchCount} branches across The Gambia, since {s.since}.</p>
+    </div>
+    {footerNav.map((col) => (
+      <nav class="stack ftr__col" aria-label={col.title}>
+        <strong>{col.title}</strong>
+        {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    ))}
+    <div class="stack ftr__col">
+      <strong>Contact</strong>
+      <span>{s.address}</span>
+      <a href={telHref(s.phone)}>{s.phoneDisplay}</a>
+      <a href={`mailto:${s.email}`}>{s.email}</a>
+      <a href={waHref(s.whatsapp)} class="ftr__wa" target="_blank" rel="noopener">WhatsApp us →</a>
+    </div>
+  </div>
+  <div class="container ftr__base">
+    <span>© {s.since}–{year} {s.name}. {s.regulator}.</span>
+    <span class="row" style="gap: 18px"><a href="/complaints/">Complaints</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></span>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--navy-900); color: #b9cde0; font-size: 15px; }
+  .ftr a { color: #b9cde0; }
+  .ftr a:hover { color: #fff; }
+  .ftr strong { color: #fff; }
+  .ftr__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; padding-block: 64px 32px; }
+  .ftr__col { gap: 9px; }
+  .ftr__logo { background: #fff; border-radius: 12px; padding: 6px 10px; align-self: flex-start; }
+  .ftr__logo img { height: 40px; width: auto; }
+  .ftr p { line-height: 1.6; }
+  .ftr .ftr__wa { color: var(--amber); font-weight: 700; }
+  .ftr__base { border-top: 1px solid var(--line-dark); padding-block: 18px 32px; font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>

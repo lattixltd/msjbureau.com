@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+
+/** Generic text pages from src/content/pages (about has its own page). */
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', (p) => p.id !== 'about' && p.id !== 'careers');
+  return pages.map((p) => ({ params: { slug: p.id }, props: { page: p } }));
+}
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<Base title={page.data.title} description={page.data.summary}>
+  <PageHero eyebrow={page.data.eyebrow} title={page.data.title} lead={page.data.summary} crumbs={[{ label: page.data.title }]} />
+  <section class="section"><div class="container"><div class="prose"><Content /></div></div></section>
+</Base>

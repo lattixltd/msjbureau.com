@@ -1,0 +1,35 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { getSettings } from '@/lib/site';
+
+const page = await getEntry('pages', 'careers');
+if (!page) throw new Error('src/content/pages/careers.md is missing');
+const { Content } = await render(page);
+const jobs = await getCollection('jobs', (j) => j.data.open);
+const s = await getSettings();
+---
+
+<Base title={page.data.title} description={page.data.summary}>
+  <PageHero eyebrow={page.data.eyebrow} title={page.data.title} lead={page.data.summary} crumbs={[{ label: 'Careers' }]} />
+  <section class="section">
+    <div class="container split" style="align-items: flex-start">
+      <div class="prose"><Content /></div>
+      <div class="stack" style="gap: 14px">
+        <h2 style="font-size: 24px">Open positions</h2>
+        {jobs.length === 0 ? (
+          <p class="muted">No open positions right now. You're welcome to send your CV to <a href={`mailto:${s.email}`}>{s.email}</a>.</p>
+        ) : (
+          jobs.map((j) => (
+            <div class="ui-card ui-surface" style="padding: 22px; gap: 6px">
+              <strong style="font-size: 18px">{j.data.title}</strong>
+              <span class="muted">{j.data.location}{j.data.closes && ` · closes ${j.data.closes.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`}</span>
+              <a href={`mailto:${s.email}?subject=${encodeURIComponent(`Application: ${j.data.title}`)}`} class="ui-link" style="margin-top: 6px">Apply by email →</a>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

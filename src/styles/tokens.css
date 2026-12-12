@@ -1,0 +1,92 @@
+/*
+ * Design tokens, following Radix Themes conventions:
+ * 12-step colour scales (Radix Colors), and numbered space / radius / font-size scales.
+ * Steps 1–2 backgrounds, 3–5 component backgrounds, 6–8 borders, 9–10 solid, 11–12 text.
+ */
+@import '@radix-ui/colors/slate.css';
+@import '@radix-ui/colors/slate-alpha.css';
+@import '@radix-ui/colors/green.css';
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/tomato.css';
+
+:root {
+  /* Accent: MSJ navy, as a custom 12-step scale built around the brand colour (step 9). */
+  --navy-1: #f7fafd;
+  --navy-2: #eef4fa;
+  --navy-3: #e3edf6;
+  --navy-4: #d4e3f1;
+  --navy-5: #c1d5ea;
+  --navy-6: #a7c3df;
+  --navy-7: #82a8cd;
+  --navy-8: #4f80ae;
+  --navy-9: #033e6a;
+  --navy-10: #022f52;
+  --navy-11: #1f5f99;
+  --navy-12: #0b2440;
+
+  /* Brand gold: used as the solid step of the amber colour (Radix amber for the rest of the scale). */
+  --gold-9: #f2b233;
+  --gold-10: #e3a21c;
+  --gold-contrast: #1d1405;
+
+  --accent-1: var(--navy-1);
+  --accent-2: var(--navy-2);
+  --accent-3: var(--navy-3);
+  --accent-4: var(--navy-4);
+  --accent-5: var(--navy-5);
+  --accent-6: var(--navy-6);
+  --accent-7: var(--navy-7);
+  --accent-8: var(--navy-8);
+  --accent-9: var(--navy-9);
+  --accent-10: var(--navy-10);
+  --accent-11: var(--navy-11);
+  --accent-12: var(--navy-12);
+  --accent-contrast: #fff;
+
+  /* Dark surfaces (navy bands, footer) */
+  --dark-1: #021d33;
+  --dark-2: #072b4a;
+  --dark-6: #13406a;
+  --dark-7: #2c5f8c;
+  --dark-11: #9fb7cd;
+  --dark-12: #d3e0ec;
+
+  /* Neutral text */
+  --gray-11: #4a5a6a;
+  --gray-12: #10202f;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  --radius-1: 6px;
+  --radius-2: 9px;
+  --radius-3: 12px;
+  --radius-4: 16px;
+  --radius-5: 22px;
+  --radius-6: 28px;
+  --radius-full: 9999px;
+
+  --font-size-1: 12px;
+  --font-size-2: 14px;
+  --font-size-3: 16px;
+  --font-size-4: 18px;
+  --font-size-5: 20px;
+  --font-size-6: 24px;
+  --font-size-7: 28px;
+  --font-size-8: 35px;
+  --font-size-9: 44px;
+
+  --shadow-2: 0 2px 0 var(--slate-4);
+  --shadow-4: 0 16px 40px rgba(3, 62, 106, 0.12);
+  --shadow-6: 0 30px 70px rgba(0, 0, 0, 0.35);
+
+  --focus-ring: 0 0 0 3px var(--navy-6);
+  --font: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

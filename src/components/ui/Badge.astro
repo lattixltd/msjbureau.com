@@ -1,0 +1,8 @@
+---
+/** <Badge color="green">Open</Badge> · <Badge variant="caps" color="amber">MSJ own</Badge> */
+import { badge, type BadgeOptions } from '@/lib/ui';
+type Props = BadgeOptions & { class?: string; style?: string };
+const { variant, color, class: className, style } = Astro.props;
+---
+
+<span class={badge({ variant, color, className })} style={style}><slot /></span>

@@ -1,0 +1,19 @@
+---
+/**
+ * Highlighted box with a title, e.g. safety notices.
+ * <Callout color="tomato" title="Stay safe from scams" icon="shield">…</Callout>
+ */
+import { callout, type UIColor } from '@/lib/ui';
+type Props = { title: string; color?: UIColor; variant?: 'soft' | 'solid' | 'surface'; icon?: 'shield'; class?: string };
+const { title, color, variant, icon, class: className } = Astro.props;
+---
+
+<div class={callout({ variant, color, className })}>
+  {icon === 'shield' && (
+    <span class="ui-callout-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4z"></path><path d="M12 8v5M12 16h.01"></path></svg>
+    </span>
+  )}
+  <h3 class="ui-callout-title">{title}</h3>
+  <slot />
+</div>

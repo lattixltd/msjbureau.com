@@ -1,0 +1,9 @@
+[
+  { "id": "banjul", "name": "Banjul", "order": 1, "map": { "x": 60, "y": 96 } },
+  { "id": "kmc", "name": "Greater Banjul & KMC", "order": 2, "map": { "x": 150, "y": 100 } },
+  { "id": "west-coast", "name": "West Coast", "order": 3, "map": { "x": 250, "y": 128 } },
+  { "id": "north-bank", "name": "North Bank", "order": 4, "map": { "x": 380, "y": 72 } },
+  { "id": "lower-river", "name": "Lower River", "order": 5, "map": { "x": 560, "y": 128 } },
+  { "id": "central-river", "name": "Central River", "order": 6, "map": { "x": 800, "y": 118 } },
+  { "id": "upper-river", "name": "Upper River", "order": 7, "map": { "x": 1080, "y": 104 } }
+]

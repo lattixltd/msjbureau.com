@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatDalasi } from '@/lib/site';
+
+type Props = { product: CollectionEntry<'products'>; categoryName: string; branchCount: number; featured?: boolean };
+const { product, categoryName, branchCount, featured = false } = Astro.props;
+const p = product.data;
+const where = p.availableAt.length === 0 ? 'At every branch' : `In stock at ${p.availableAt.length} of ${branchCount} branches`;
+---
+
+{featured ? (
+  <a href={`/products/${product.id}/`} class="pfeat">
+    {p.image ? (
+      <Image src={p.image} alt={p.imageAlt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 40vw" class="pfeat__img" />
+    ) : (
+      <div class="pfeat__img placeholder-img" style="background: #0d4a7c; color: #b9cde0">Product photo</div>
+    )}
+    <div class="pfeat__body">
+      <span class="ui-badge ui-caps ui-plain" style="background: transparent; padding: 0; color: var(--amber)">Featured · {categoryName}</span>
+      <strong class="pfeat__name">{p.name}</strong>
+      <span style="color: #c9d9e8; line-height: 1.55">{p.summary}</span>
+      <strong style="font-size: 24px; color: var(--amber)">{formatDalasi(p.price)}</strong>
+      <span class="ui-button ui-amber" style="align-self: flex-start; margin-top: 6px">Reserve at a branch</span>
+    </div>
+  </a>
+) : (
+  <a href={`/products/${product.id}/`} class="ui-card ui-surface">
+    {p.image ? (
+      <Image src={p.image} alt={p.imageAlt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 25vw" class="ui-card__img" style="aspect-ratio: 4 / 3" />
+    ) : (
+      <div class="ui-card__img placeholder-img" style="aspect-ratio: 4 / 3">Product photo</div>
+    )}
+    <div class="ui-card__body" style="gap: 6px">
+      <span class="ui-badge ui-caps ui-plain" style="padding: 0; color: var(--amber-text)">{categoryName}</span>
+      <strong style="font-size: 18px">{p.name}</strong>
+      <span class="muted" style="font-size: 14px">{where}</span>
+      <strong style="font-size: 18px; color: var(--navy)">{formatDalasi(p.price)}</strong>
+    </div>
+  </a>
+)}
+
+<style>
+  .pfeat { grid-column: span 2; background: var(--navy); color: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-wrap: wrap; transition: transform 0.2s; }
+  .pfeat:hover { color: #fff; transform: translateY(-3px); }
+  .pfeat__img { flex: 1 1 300px; min-height: 320px; object-fit: cover; }
+  .pfeat__body { flex: 1 1 230px; padding: 30px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .pfeat__name { font-size: 26px; line-height: 1.2; }
+  @media (max-width: 700px) { .pfeat { grid-column: auto; } }
+</style>

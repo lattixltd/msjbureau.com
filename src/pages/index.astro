@@ -1,0 +1,218 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import RatesCard from '@/components/react/RatesCard';
+import BranchFinder from '@/components/react/BranchFinder';
+import ProductCard from '@/components/ProductCard.astro';
+import BusinessForm from '@/components/BusinessForm.astro';
+import HelpCards from '@/components/HelpCards.astro';
+import RateAlerts from '@/components/RateAlerts.astro';
+import { byOrder, getBranchViews, getRatesProps, getSettings, waHref } from '@/lib/site';
+import cash from '@/assets/images/cash.jpg';
+import teller from '@/assets/images/teller.jpg';
+import shopfront from '@/assets/images/shopfront.jpg';
+
+const s = await getSettings();
+const ratesProps = await getRatesProps();
+const { branches, regions } = await getBranchViews();
+const services = (await getCollection('services', (x) => x.data.featured)).sort(byOrder);
+const partners = await getCollection('partners');
+const categories = new Map((await getCollection('productCategories')).map((c) => [c.id, c.data.name]));
+const products = (await getCollection('products', (p) => !p.data.draft)).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order).slice(0, 3);
+const testimonial = (await getCollection('testimonials', (t) => t.data.published))[0];
+const regionCount = regions.filter((r) => r.count > 0).length;
+const years = new Date().getFullYear() - s.since;
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="hero on-dark ui-dark">
+    <Image src={cash} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="hero__bg" />
+    <div class="hero__shade"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="hero__badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f2b233" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          {s.regulator}
+        </span>
+        <h1 class="h-display" style="margin-top: 24px">Exchange, send &amp; receive<span class="accent">at {branches.length} branches nationwide.</span></h1>
+        <p class="lead" style="margin-top: 24px; max-width: 560px">
+          Today's rates, YOBAL transfers, Western Union, MoneyGram, RIA and Small World pay-outs, and now products — all at a branch close to you.
+        </p>
+        <div class="row" style="gap: 12px; margin-top: 32px">
+          <a href="#branches" class="ui-button ui-amber">Find my nearest branch →</a>
+          <a href="#help" class="ui-button ui-outline ui-white">How to collect money</a>
+        </div>
+        <p class="hero__meta"><span>Since {s.since}</span><span aria-hidden="true">·</span><span>{regionCount} regions, Banjul to Fatoto</span><span aria-hidden="true">·</span><span>Same rate at every branch</span></p>
+      </div>
+      <div class="hero__rates">
+        <RatesCard client:load {...ratesProps} phoneDisplay={s.phoneDisplay} />
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section">
+    <div class="container split">
+      <div class="about__media">
+        <Image src={teller} alt="An MSJ cashier serving at a branch counter" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" class="about__img" />
+        <span class="about__flag">Since {s.since}</span>
+        <div class="about__stats">
+          <div><strong>{branches.length}</strong><span>branches</span></div>
+          <div><strong>{regionCount}</strong><span>regions</span></div>
+          <div><strong style="color: var(--amber)">{years}+</strong><span>years serving</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">About MSJ</span>
+        <h2 class="h-section">The Gambia's money mover,<span class="accent">close to home.</span></h2>
+        <p class="lead" style="margin-top: 20px; font-size: 17px; line-height: 1.7">
+          MSJ Bureau De Change has served individuals and businesses since {s.since} — exchanging currency, sending and receiving money, and reaching towns where few others go. Fatoto and Basse are served as well as Serrekunda.
+        </p>
+        <div class="about__mission">
+          <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2b233" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span>
+          <p><strong>Our mission:</strong> outstanding rates and fast, reliable transfers in places held back by distance.</p>
+        </div>
+        <div class="row" style="gap: 12px 20px; align-items: center; margin-top: 28px">
+          <a href="/about/" class="ui-button">More about us →</a>
+          <span class="muted" style="font-size: 14px; font-weight: 600">Agent for {partners.filter((p) => !p.data.own).map((p) => p.data.name).join(' · ')}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Services</span>
+          <h2 class="h-section">Every way to move money,<span class="accent">at every branch.</span></h2>
+        </div>
+        <p>No account needed. Walk in with your ID and we'll take care of the rest. <a href="/services/" class="ui-link">All services →</a></p>
+      </div>
+      <div class="grid grid--3">
+        {services.map((sv) => (
+          <a href={`/services/${sv.id}/`} class="ui-card">
+            {sv.data.image && <Image src={sv.data.image} alt={sv.data.imageAlt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" class="ui-card__img" />}
+            <div class="ui-card__body">
+              <span class={`ui-badge ui-caps ui-${sv.data.tone}`}>{sv.data.tag}</span>
+              <strong class="ui-card__title">{sv.data.title}</strong>
+              <span class="muted" style="line-height: 1.55; font-size: 15px">{sv.data.summary}</span>
+              <span class="ui-link" style="margin-top: auto; padding-top: 6px; font-size: 14px">Learn more →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Branches -->
+  <section id="branches" class="section section--dark ui-dark">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 28px">
+        <div>
+          <span class="eyebrow">Branches</span>
+          <h2 class="h-section" style="font-size: clamp(34px, 4.6vw, 48px)">From Banjul to Fatoto,<span class="accent">there's one near you.</span></h2>
+        </div>
+        <p style="color: var(--on-dark)">Most branches open Monday–Saturday 8:00–18:00. Branches in the tourism area stay open late, and several open on Sundays.</p>
+      </div>
+      <BranchFinder client:visible branches={branches} regions={regions} whatsapp={s.whatsapp} />
+      <div class="row" style="justify-content: space-between; gap: 12px; margin-top: 24px">
+        <a href="/branches/" class="ui-link">See all {branches.length} branches →</a>
+        <a href={waHref(s.whatsapp, 'Hello MSJ, which branch is nearest to me?')} target="_blank" rel="noopener" style="color: var(--on-dark); font-weight: 600">Not sure which branch? Ask us on WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  {products.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">New at MSJ</span>
+            <h2 class="h-section">See it online,<span class="accent">collect it at your branch.</span></h2>
+          </div>
+          <p>Reserve on WhatsApp and pick up at the branch you choose. <a href="/products/" class="ui-link">All products →</a></p>
+        </div>
+        <div class="grid grid--4">
+          {products.map((p, i) => (
+            <ProductCard product={p} categoryName={categories.get(p.data.category.id) ?? ''} branchCount={branches.length} featured={i === 0 && p.data.featured} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Testimonial -->
+  {testimonial && (
+    <section class="section" style="padding-top: 0">
+      <div class="container split">
+        <div class="quote__media">
+          <Image src={shopfront} alt="An MSJ branch shopfront" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" class="quote__img" />
+          <div class="quote__chip"><span class="eyebrow" style="color: var(--amber); font-size: 11px">Our branches</span><span>Open six days a week · some on Sundays</span></div>
+        </div>
+        <figure class="quote">
+          <span class="eyebrow">What customers say</span>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="#f2b233" aria-hidden="true" style="margin-top: 18px"><path d="M7 7h4v4c0 3-1.5 5-4 6l-1-1.5c1.5-.8 2.3-2 2.4-3.5H7V7zm7 0h4v4c0 3-1.5 5-4 6l-1-1.5c1.5-.8 2.3-2 2.4-3.5H14V7z"></path></svg>
+          <blockquote>{testimonial.data.quote}</blockquote>
+          <figcaption>
+            <span class="quote__avatar" aria-hidden="true">{testimonial.data.name.split(' ').map((w) => w[0]).join('')}</span>
+            <span><strong>{testimonial.data.name}</strong><span class="muted" style="display: block; font-size: 14px">{testimonial.data.detail}</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
+
+  <!-- Business -->
+  <section class="section" style="padding-top: 0">
+    <div class="container"><BusinessForm /></div>
+  </section>
+
+  <!-- Help -->
+  <section id="help" class="section" style="padding-top: 0">
+    <div class="container">
+      <div style="text-align: center; max-width: 720px; margin: 0 auto 40px">
+        <span class="eyebrow">Help</span>
+        <h2 class="h-section">Everything you need<span class="accent">before you visit.</span></h2>
+      </div>
+      <HelpCards />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container"><RateAlerts /></div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: var(--navy-900); color: #fff; }
+  .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 29, 51, 0.94) 0%, rgba(2, 29, 51, 0.82) 45%, rgba(2, 29, 51, 0.5) 100%); }
+  .hero__inner { position: relative; padding-top: 168px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .hero__copy { flex: 1 1 520px; min-width: 0; }
+  .hero__rates { flex: 1 1 380px; max-width: 460px; min-width: 0; }
+  .hero__badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .hero__meta { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 44px; font-size: 14px; color: #b9cde0; font-weight: 600; }
+  @media (max-width: 900px) { .hero__rates { max-width: none; } .hero__inner { padding-top: 140px; } }
+
+  .about__media { position: relative; padding-bottom: 48px; }
+  .about__img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 24px; }
+  .about__flag { position: absolute; top: 20px; left: 20px; background: var(--amber); color: var(--amber-ink); font-size: 12px; font-weight: 800; padding: 8px 12px; border-radius: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .about__stats { position: absolute; left: 24px; right: 24px; bottom: 0; background: var(--navy); color: #fff; border-radius: 18px; padding: 20px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; box-shadow: 0 20px 40px rgba(3, 62, 106, 0.3); }
+  .about__stats strong { font-size: 30px; display: block; line-height: 1.1; }
+  .about__stats span { font-size: 13px; color: #b9cde0; }
+  .about__mission { margin-top: 24px; background: var(--bg-soft); border-radius: 16px; padding: 20px 22px; display: flex; gap: 14px; align-items: flex-start; line-height: 1.6; }
+  .about__mission > span { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+
+  .quote__media { position: relative; }
+  .quote__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; }
+  .quote__chip { position: absolute; left: 20px; bottom: 20px; background: rgba(2, 29, 51, 0.88); color: #fff; border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; font-weight: 700; }
+  .quote { margin: 0; }
+  .quote blockquote { margin: 12px 0 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
+  .quote figcaption { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+  .quote__avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+</style>

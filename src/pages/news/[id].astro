@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news', (p) => !p.data.draft);
+  return posts.map((p) => ({ params: { id: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title={post.data.title} description={post.data.summary}>
+  <PageHero eyebrow={date} title={post.data.title} lead={post.data.summary} crumbs={[{ label: 'News', href: '/news/' }, { label: post.data.title }]} />
+  <section class="section">
+    <div class="container">
+      {post.data.image && <Image src={post.data.image} alt={post.data.imageAlt} widths={[700, 1200]} sizes="(max-width: 800px) 100vw, 720px" style="border-radius: 22px; max-width: 720px; margin-bottom: 32px" />}
+      <article class="prose"><Content /></article>
+      {post.data.author && <p class="muted" style="margin-top: 24px">— {post.data.author}</p>}
+    </div>
+  </section>
+</Base>

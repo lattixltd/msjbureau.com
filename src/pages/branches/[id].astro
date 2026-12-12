@@ -1,0 +1,97 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { DAY_LABEL, DAY_ORDER } from '@/lib/hours';
+import { directionsHref, formatPhone, getSettings, telHref, waHref } from '@/lib/site';
+
+export async function getStaticPaths() {
+  const branches = await getCollection('branches');
+  return branches.map((b) => ({ params: { id: b.id }, props: { branch: b } }));
+}
+
+const { branch } = Astro.props;
+const b = branch.data;
+const s = await getSettings();
+const region = await getEntry(b.region);
+const services = await Promise.all(b.services.map((x) => getEntry(x)));
+const nearby = (await getCollection('branches', (x) => x.data.region.id === b.region.id && x.id !== branch.id)).slice(0, 4);
+const directions = directionsHref(b);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FinancialService',
+  name: `MSJ Bureau De Change — ${b.name}`,
+  telephone: `+220${b.phones[0].replace(/\D/g, '')}`,
+  address: { '@type': 'PostalAddress', streetAddress: b.landmark, addressLocality: b.town, addressRegion: region?.data.name, addressCountry: 'GM' },
+  openingHoursSpecification: DAY_ORDER.filter((d) => b.hours[d]).map((d) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${{ mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' }[d]}`,
+    opens: b.hours[d]!.split('-')[0],
+    closes: b.hours[d]!.split('-')[1],
+  })),
+  ...(b.location ? { geo: { '@type': 'GeoCoordinates', latitude: b.location.lat, longitude: b.location.lng } } : {}),
+};
+---
+
+<Base title={`${b.name} branch, ${b.town}`} description={`MSJ ${b.name}: ${b.landmark}, ${b.town}. Opening hours, phone number and directions.`} jsonLd={jsonLd}>
+  <PageHero eyebrow={region?.data.name} title={b.name} lead={`${b.landmark}, ${b.town}`} crumbs={[{ label: 'Branches', href: '/branches/' }, { label: b.name }]}>
+    <div class="row" style="gap: 10px; margin-top: 28px">
+      <a class="ui-button ui-amber" href={directions} target="_blank" rel="noopener">Get directions</a>
+      <a class="ui-button ui-outline ui-white" href={telHref(b.phones[0])}>Call {formatPhone(b.phones[0])}</a>
+      <a class="ui-button ui-outline ui-white" href={waHref(b.whatsapp ?? s.whatsapp, `Hello MSJ ${b.name}, `)} target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </PageHero>
+  <section class="section">
+    <div class="container grid grid--3" style="align-items: start">
+      <div class="box">
+        <h2>Opening hours</h2>
+        <table class="hours">
+          <tbody>
+            {DAY_ORDER.map((d) => (
+              <tr data-day={d}><th scope="row">{DAY_LABEL[d]}</th><td>{b.hours[d] ? b.hours[d]!.replace('-', ' – ') : 'Closed'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="muted" style="font-size: 13px; margin-top: 10px">Gambia time. Public holiday hours may differ.</p>
+      </div>
+      <div class="box">
+        <h2>Services here</h2>
+        <ul class="svc">
+          {services.map((sv) => sv && <li><a href={`/services/${sv.id}/`}>{sv.data.title}</a></li>)}
+        </ul>
+        {b.headOffice && <p class="ui-badge ui-square ui-gray" style="margin-top: 14px; background: #fdf0d2; color: #7a4f00">Head office</p>}
+      </div>
+      <div class="box">
+        <h2>Contact</h2>
+        <ul class="svc">
+          {b.phones.map((p) => <li><a href={telHref(p)}>{formatPhone(p)}</a></li>)}
+        </ul>
+        <p class="muted" style="font-size: 14px; margin-top: 12px">Bring a valid ID for transfers. <a href="/help/">What to bring →</a></p>
+      </div>
+    </div>
+    {nearby.length > 0 && (
+      <div class="container" style="margin-top: 56px">
+        <h2 style="font-size: 24px">Other branches in {region?.data.name}</h2>
+        <div class="row" style="gap: 10px; margin-top: 16px">
+          {nearby.map((n) => <a class="ui-toggle" href={`/branches/${n.id}/`}>{n.data.name}</a>)}
+          <a class="ui-toggle" href="/branches/">All branches →</a>
+        </div>
+      </div>
+    )}
+  </section>
+</Base>
+
+<script>
+  const day = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][new Date().getUTCDay()];
+  document.querySelector(`.hours tr[data-day="${day}"]`)?.classList.add('is-today');
+</script>
+
+<style>
+  .box { border: 1px solid var(--line); border-radius: 22px; padding: 28px; }
+  .box h2 { font-size: 20px; margin-bottom: 14px; }
+  .hours { width: 100%; border-collapse: collapse; }
+  .hours th, .hours td { padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; }
+  .hours td { text-align: right; font-weight: 600; }
+  .hours tr.is-today th, .hours tr.is-today td { color: var(--navy); font-weight: 800; }
+  .svc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-weight: 700; }
+</style>

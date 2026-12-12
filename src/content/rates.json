@@ -1,0 +1,6 @@
+[
+  { "id": "GBP", "name": "British pound", "buy": 0, "sell": 0, "updated": "2026-12-12T08:00:00Z", "sample": true, "order": 1 },
+  { "id": "EUR", "name": "Euro", "buy": 0, "sell": 0, "updated": "2026-12-12T08:00:00Z", "sample": true, "order": 2 },
+  { "id": "USD", "name": "US dollar", "buy": 0, "sell": 0, "updated": "2026-12-12T08:00:00Z", "sample": true, "order": 3 },
+  { "id": "XOF", "name": "CFA franc", "per": 1000, "buy": 0, "sell": 0, "updated": "2026-12-12T08:00:00Z", "sample": true, "order": 4 }
+]

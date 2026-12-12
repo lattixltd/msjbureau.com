@@ -1,0 +1,18 @@
+---
+/**
+ * Static button / link button. Same look as buttons inside React islands.
+ * <Button href="/branches/" color="amber">Find a branch</Button>
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { button, type ButtonOptions } from '@/lib/ui';
+
+type Props = ButtonOptions & { href?: string; external?: boolean; type?: 'button' | 'submit'; class?: string } & Omit<HTMLAttributes<'a'>, 'class' | 'color'>;
+const { href, external, type = 'button', variant, color, size, class: className, ...rest } = Astro.props;
+const cls = button({ variant, color, size, className });
+---
+
+{href ? (
+  <a href={href} class={cls} {...(external ? { target: '_blank', rel: 'noopener' } : {})} {...rest}><slot /></a>
+) : (
+  <button type={type} class={cls} {...(rest as Record<string, unknown>)}><slot /></button>
+)}

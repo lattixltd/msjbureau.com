@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+---
+
+<Base title="Page not found">
+  <PageHero eyebrow="404" title="We couldn't find that page." lead="It may have moved. Try one of these instead.">
+    <div class="row" style="gap: 10px; margin-top: 28px">
+      <a class="ui-button ui-amber" href="/">Home</a>
+      <a class="ui-button ui-outline ui-white" href="/branches/">Find a branch</a>
+      <a class="ui-button ui-outline ui-white" href="/rates/">Today's rates</a>
+    </div>
+  </PageHero>
+</Base>

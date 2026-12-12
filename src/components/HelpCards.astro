@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Faq from './react/Faq';
+import Callout from './ui/Callout.astro';
+import { byOrder } from '@/lib/site';
+
+const faqs = (await getCollection('faqs', (f) => f.data.home)).sort(byOrder).map((f) => ({ id: f.id, question: f.data.question, answer: f.data.answer }));
+---
+
+<div class="grid grid--3">
+  <div class="help help--navy">
+    <h3>Collecting money? Bring three things.</h3>
+    <ol>
+      <li><span>1</span><span><strong>Your ID</strong> — ID card, passport or licence</span></li>
+      <li><span>2</span><span><strong>The reference</strong> — MTCN, PIN or YOBAL code</span></li>
+      <li><span>3</span><span><strong>Sender's name and country</strong>, as entered</span></li>
+    </ol>
+    <a href="/services/partner-payouts/" class="ui-link" style="color: var(--amber); margin-top: auto">How collecting works →</a>
+  </div>
+  <Callout color="tomato" title="Stay safe from scams" icon="shield">
+    <p>MSJ staff will never ask for your transfer reference by phone. If someone you haven't met asks you to send money, stop and call us first.</p>
+    <a href="/safety/" class="ui-link ui-tomato" style="margin-top: auto">Read our safety guide →</a>
+  </Callout>
+  <div class="ui-card ui-surface ui-padded help--line">
+    <h3>Common questions</h3>
+    <Faq client:visible items={faqs} variant="compact" />
+    <a href="/help/" class="ui-link" style="margin-top: 8px">All questions →</a>
+  </div>
+</div>
+
+<style>
+  .help { border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 14px; }
+  .help h3 { font-size: 21px; }
+  .help--navy { background: var(--navy); color: #fff; }
+  .help--navy ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; color: var(--on-dark); line-height: 1.5; }
+  .help--navy li { display: flex; gap: 12px; }
+  .help--navy li > span:first-child { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--amber); color: var(--amber-ink); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .help--navy strong { color: #fff; }
+  .help--line h3 { margin-bottom: 6px; }
+</style>

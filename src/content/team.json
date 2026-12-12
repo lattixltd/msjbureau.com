@@ -1,0 +1,6 @@
+[
+  { "id": "abdul-jallow", "name": "Abdul Jallow", "role": "General Manager", "email": "abduljallow@msjbureau.com", "photo": "../assets/images/staff/a-jallow.jpg", "order": 1 },
+  { "id": "mulai-makalo", "name": "Mulai Makalo", "role": "Business Development Manager", "email": "mulaimakalo@msjbureau.com", "photo": "../assets/images/staff/m-makalo.jpg", "order": 2 },
+  { "id": "amidou-kamateh", "name": "Amidou Kamateh", "role": "Account Manager", "email": "akamateh@msjbureau.com", "photo": "../assets/images/staff/a-kamateh.jpg", "order": 3 },
+  { "id": "alhagie-bah", "name": "Alhagie Bah", "role": "Supervisor", "email": "alhagiebah@msjbureau.com", "photo": "../assets/images/staff/a-bah.jpg", "order": 4 }
+]

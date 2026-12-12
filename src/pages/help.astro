@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Faq from '@/components/react/Faq';
+import Callout from '@/components/ui/Callout.astro';
+import { byOrder, getSettings, telHref, waHref } from '@/lib/site';
+
+const s = await getSettings();
+const all = (await getCollection('faqs')).sort(byOrder);
+const topics: Record<string, string> = { collect: 'Collecting money', send: 'Sending money', exchange: 'Currency exchange', products: 'Products', safety: 'Safety', business: 'Business', general: 'General' };
+const groups = Object.entries(topics)
+  .map(([k, label]) => ({ k, label, items: all.filter((f) => f.data.topic === k).map((f) => ({ id: f.id, question: f.data.question, answer: f.data.answer })) }))
+  .filter((g) => g.items.length);
+---
+
+<Base title="Help & FAQs" description="What to bring when collecting money, how to stay safe from scams, and answers to common questions.">
+  <PageHero eyebrow="Help" title="Everything you need" accent="before you visit." crumbs={[{ label: 'Help' }]} />
+  <section class="section">
+    <div class="container split" style="align-items: flex-start">
+      <div class="stack" style="gap: 20px; max-width: 460px">
+        <div style="background: var(--navy); color: #fff; border-radius: 22px; padding: 30px">
+          <h2 style="font-size: 22px">Collecting money? Bring three things.</h2>
+          <ol class="steps">
+            <li><strong>Your ID</strong> — national ID card, passport or driving licence.</li>
+            <li><strong>The reference number</strong> the sender received (MTCN, PIN or YOBAL code).</li>
+            <li><strong>The sender's name and country</strong>, exactly as they entered it.</li>
+          </ol>
+        </div>
+        <Callout color="tomato" title="Stay safe from scams" icon="shield">
+          <p>MSJ staff will never ask for your transfer reference by phone. If someone you haven't met asks you to send money, stop and call us first.</p>
+          <a href="/safety/" class="ui-link ui-tomato">Read our safety guide →</a>
+        </Callout>
+        <div class="row" style="gap: 10px">
+          <a class="ui-button" href={telHref(s.phone)}>Call {s.phoneDisplay}</a>
+          <a class="ui-button ui-outline ui-gray" href={waHref(s.whatsapp)} target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+      <div class="stack" style="gap: 36px">
+        {groups.map((g) => (
+          <div id={g.k}>
+            <h2 style="font-size: 22px; margin-bottom: 8px">{g.label}</h2>
+            <Faq client:visible items={g.items} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .steps { margin: 18px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; color: var(--on-dark); line-height: 1.55; }
+  .steps strong { color: #fff; }
+  .steps li::marker { color: var(--amber); font-weight: 800; }
+</style>

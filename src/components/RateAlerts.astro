@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import building from '@/assets/images/building.jpg';
+import { getSettings } from '@/lib/site';
+const s = await getSettings();
+---
+
+<div class="alerts on-dark">
+  <Image src={building} alt="" widths={[800, 1400]} sizes="100vw" class="alerts__bg" />
+  <div class="alerts__inner">
+    <span class="eyebrow">Rate alerts</span>
+    <h2 class="h-section" style="margin-top: 0">Know today's rate<span class="accent">before you leave home.</span></h2>
+    <p class="lead" style="max-width: 520px">GBP, EUR and USD on WhatsApp every morning. Stop any time.</p>
+    <form class="alerts__form" data-alerts={s.whatsapp}>
+      <label class="sr-only" for="alerts-name">Your name</label>
+      <input id="alerts-name" name="name" class="ui-text-field" placeholder="Your name" required autocomplete="name" />
+      <button type="submit" class="ui-button ui-amber">Subscribe on WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-alerts]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = new FormData(form).get('name');
+      const text = `Hello MSJ, please send me the daily exchange rates. My name is ${name}.`;
+      window.open(`https://wa.me/${form.dataset.alerts}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  });
+</script>
+
+<style>
+  .alerts { position: relative; overflow: hidden; border-radius: 28px; background: var(--navy); color: #fff; }
+  .alerts__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.18; }
+  .alerts__inner { position: relative; padding: clamp(40px, 6vw, 64px) clamp(20px, 4vw, 40px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .alerts .accent { display: block; }
+  .alerts__form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 540px; margin-top: 8px; }
+  .alerts__form .ui-text-field { flex: 1 1 220px; border: 0; }
+</style>

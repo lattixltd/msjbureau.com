@@ -1,0 +1,31 @@
+---
+type Props = { eyebrow?: string; title: string; accent?: string; lead?: string; crumbs?: { label: string; href?: string }[] };
+const { eyebrow, title, accent, lead, crumbs = [] } = Astro.props;
+---
+
+<section class="page-hero on-dark ui-dark">
+  <div class="container">
+    {crumbs.length > 0 && (
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        {crumbs.map((c) => (
+          <>
+            <span aria-hidden="true">/</span>
+            {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+          </>
+        ))}
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow" style="margin-top: 20px">{eyebrow}</p>}
+    <h1>
+      {title}
+      {accent && <span class="accent" style="display: block; color: var(--amber)">{accent}</span>}
+    </h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero { padding-top: 150px; }
+</style>
