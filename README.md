@@ -92,6 +92,11 @@ New components belong in `ui.css` (look) with layout-only CSS next to the compon
 `npm run build` writes plain HTML, CSS, JS and images to `dist/` — there is no server or database. Node 24 is used for the build.
 
 **GitHub Pages** — `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+
+> **Currently in preview mode:** the workflow builds for the project URL https://lattixltd.github.io/msjbureau.com/
+> (`SITE_URL`, `BASE_PATH`) and adds a `noindex` tag (`PUBLIC_NOINDEX`) so the client can review it without search engines picking it up.
+> When the domain goes live, delete those three `env` lines in `deploy.yml`, then follow step 2 below.
+> In page code, always build internal links with `L()` / `localize()` (or `withBase()` for files) so they work under both addresses.
 1. Repo Settings → Pages → Source: **GitHub Actions**.
 2. Custom domain: `public/CNAME` already contains `msjbureau.com`. Point DNS at GitHub Pages (A records to GitHub's IPs, or a CNAME for `www` to `lattixltd.github.io`) and tick "Enforce HTTPS".
 

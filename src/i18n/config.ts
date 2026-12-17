@@ -29,14 +29,21 @@ export function localePaths(items?: { params: Record<string, string>; props?: un
   return LOCALES.flatMap((l) => items.map((i) => ({ params: { ...i.params, lang: langParam(l) }, props: i.props })));
 }
 
-/** Prefix an internal path with the language: localize('wo', '/rates/') → '/wo/rates/'. */
+/** The site's base path without a trailing slash: '' at a domain root, '/msjbureau.com' on a GitHub Pages project URL. */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Prefix a site path with the base only (for files such as /favicon.ico): withBase('/rates/') → '/msjbureau.com/rates/'. */
+export const withBase = (path: string) => (path.startsWith('/') && !path.startsWith('//') ? `${BASE}${path}` : path);
+
+/** Turn a site path into a link for a language: localize('wo', '/rates/') → '/wo/rates/' (plus the base, if any). */
 export const localize = (lang: Locale, path: string) => {
-  if (lang === DEFAULT_LOCALE || !path.startsWith('/') || path.startsWith('//')) return path;
-  return `/${lang}${path}`;
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
+  return withBase(lang === DEFAULT_LOCALE ? path : `/${lang}${path}`);
 };
 
-/** Remove a language prefix: '/wo/rates/' → '/rates/'. */
+/** Turn a request path back into a site path: '/msjbureau.com/wo/rates/' → '/rates/'. */
 export const stripLocale = (path: string) => {
+  if (BASE && (path === BASE || path.startsWith(`${BASE}/`))) path = path.slice(BASE.length) || '/';
   const m = path.match(/^\/([a-z]{2,3})(\/.*|$)/);
   return m && isLocale(m[1]) ? m[2] || '/' : path;
 };

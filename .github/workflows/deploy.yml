@@ -1,5 +1,9 @@
 # Builds the static site and publishes it to GitHub Pages on every push to main.
 # One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+#
+# PREVIEW MODE: the site is served from the project URL https://lattixltd.github.io/msjbureau.com/
+# and hidden from search engines. When msjbureau.com is connected (Settings → Pages → Custom domain),
+# delete the three env lines below so the site builds for the domain root and can be indexed.
 name: Deploy to GitHub Pages
 
 on:
@@ -19,6 +23,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://lattixltd.github.io
+      BASE_PATH: /msjbureau.com
+      PUBLIC_NOINDEX: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v4
